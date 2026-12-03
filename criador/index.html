@@ -1,0 +1,387 @@
+<title>Criador IA by @ihpavanello</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: coluna única mobile-first (quem chega pelo DM). Mesmo mundo do anúncio: tela 9:16 com o vídeo real, cards de motion, palavra-chave em caixa vermelha. Visual único e escuro por escolha, igual ao vídeo. */
+:root{
+  --ink:#0b0b0b;
+  --ink2:#141414;
+  --panel:#1a1918;
+  --line:#2c2a28;
+  --cream:#fff6ec;
+  --muted:#b3aba2;
+  --red:#ff2d2d;
+  --red-d:#b51717;
+  --ok:#22c55e;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.6;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative}
+section{padding-block:60px}
+h1,h2{font-family:var(--body);font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,11vw,4.2rem)}
+h2{font-size:clamp(2rem,8vw,2.9rem);margin-bottom:24px}
+em{font-family:var(--display);font-style:italic;font-weight:400;letter-spacing:0}
+.hl{background:var(--red);color:var(--cream);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:60ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--cream);white-space:nowrap}
+
+/* HERO */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px);padding-bottom:36px;background:radial-gradient(70% 45% at 50% 30%,#ff2d2d26,transparent 70%),var(--ink)}
+.hero .wrap{display:grid;gap:24px}
+.pill{justify-self:start;font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);background:var(--ink2);border-radius:99px;padding:6px 12px;display:flex;gap:8px;align-items:center}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.phone{justify-self:center;position:relative;width:min(300px,80vw);max-width:100%;aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:10px solid var(--cream);background:#000;box-shadow:0 40px 90px -30px #ff2d2d66}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:700 .85rem var(--body);background:var(--red);color:var(--cream);border:0;border-radius:99px;padding:9px 16px;cursor:pointer;box-shadow:0 6px 20px #0008}
+.sound:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.cap{font-size:.82rem;color:var(--muted);text-align:center;margin-top:-10px}
+
+.ctas{display:grid;gap:12px}
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--red);color:var(--cream);font:900 1.3rem/1.15 var(--body);letter-spacing:-.01em;text-decoration:none;padding:17px 22px;border-radius:14px;box-shadow:0 6px 0 var(--red-d);transition:transform .1s,box-shadow .1s;position:relative;overflow:hidden;text-align:center}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);animation:shine 3.2s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--red-d)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
+.cta:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.cta small{font:600 .8rem var(--body)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.84rem;color:var(--muted)}
+.trust b{color:var(--cream)}
+
+/* FAIXA */
+.ticker{background:var(--cream);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin-inline:-20px}
+.ticker div{display:inline-flex;gap:28px;padding:12px 0;font:900 1.1rem var(--body);text-transform:uppercase;animation:tick 28s linear infinite}
+.ticker span::after{content:"●";color:var(--red);margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* DOR */
+.pain{display:grid;gap:10px;padding:0;margin:0}
+.pain li{list-style:none;display:flex;gap:14px;background:var(--panel);border-radius:12px;padding:14px 16px}
+.pain li::before{content:"✕";color:var(--red);font-weight:900;line-height:1.6}
+
+/* PROMPT -> VIDEO */
+.term{background:#070707;border:1px solid var(--line);border-radius:14px;font-family:var(--mono);font-size:.84rem;overflow-x:auto}
+.term .top{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.72rem}
+.term .top i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term .top span{margin-left:8px}
+.term pre{margin:0;padding:14px 16px;color:var(--muted);white-space:pre-wrap;min-height:13em}
+.term .u{color:var(--cream)}.term .g{color:var(--ok)}.term .r{color:var(--red)}
+
+.pipe{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pipe li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px;min-width:0}
+.pipe b{font-size:.95rem}.pipe span{font-size:.8rem;color:var(--muted);line-height:1.4}
+.pipe li:nth-child(4n+1){border-top:3px solid var(--red)}
+
+/* VOZES */
+.voices{display:grid;gap:12px}
+.voice{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.voice .wv{display:flex;gap:3px;align-items:center;height:40px}
+.voice .wv i{width:5px;border-radius:3px;background:var(--red);animation:wv 1s ease-in-out infinite}
+.voice .wv i:nth-child(2){animation-delay:.15s}.voice .wv i:nth-child(3){animation-delay:.3s}.voice .wv i:nth-child(4){animation-delay:.45s}.voice .wv i:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:10px}50%{height:36px}}
+.voice b{display:block;font-size:1.05rem}.voice span{color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;font:700 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:6px;color:var(--muted);vertical-align:2px}
+
+/* REFERENCIAS */
+.refs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.refs div{aspect-ratio:9/16;border-radius:10px;background:var(--ink2);border:2px solid var(--cream);position:relative;overflow:hidden}
+.refs div::before{content:"";position:absolute;left:14%;right:14%;top:var(--t);height:7%;border-radius:4px;background:var(--red)}
+.refs div::after{content:"";position:absolute;left:14%;width:45%;bottom:22%;height:5%;border-radius:4px;background:var(--cream)}
+.arrow{text-align:center;font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-bottom:14px}
+.style-card{background:var(--cream);color:var(--ink);border-radius:16px;padding:18px;display:grid;gap:6px}
+.style-card b{font-size:1.05rem}.style-card span{font-size:.92rem;color:#4a4540}
+
+/* COMPARATIVO */
+.cmp-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+th,td{padding:14px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--ink2)}
+td:first-child,th:first-child{text-align:left}
+th.me{color:var(--cream);background:var(--red)}
+td.me{background:#ff2d2d14;font-weight:700}
+.y{color:var(--ok)}.n{color:var(--red)}.m{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* PRECISA */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.need div{background:var(--panel);border-radius:14px;padding:20px;min-width:0;border:1px solid var(--line)}
+.need h3{margin:0 0 10px;font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.need ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.need .yes li::marker{content:"✓  ";color:var(--ok)}
+.need .no li::marker{content:"✕  ";color:var(--red)}
+.avisos{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:20px 20px 20px 18px}
+.avisos ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.avisos li{color:var(--muted);line-height:1.5}
+.avisos li b{color:var(--cream)}
+.avisos li::marker{color:var(--red)}
+
+/* OFERTA */
+.offer{border-radius:22px;padding:2px;background:conic-gradient(from var(--a,0deg),var(--red),var(--cream),var(--red));animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.offer-in{background:var(--ink2);border-radius:20px;padding:26px 22px;display:grid;gap:18px;text-align:center}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+.offer li{display:flex;gap:10px}
+.offer li::before{content:"✓";color:var(--ok);font-weight:900}
+.price{font:900 3.2rem/1 var(--body);color:var(--red);letter-spacing:-.02em}
+.price small{display:block;font:600 .85rem var(--body);color:var(--muted);margin-top:6px;letter-spacing:0}
+.guar{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel);border-radius:14px;padding:14px 16px}
+.guar svg{flex:none;width:52px;height:52px}
+.guar p{font-size:.9rem;color:var(--muted)}.guar b{color:var(--cream)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:900;font-size:1.4rem;line-height:1;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+details p{color:var(--muted);margin-top:10px}
+
+.final{text-align:center;display:grid;gap:20px}
+.final .lead{margin:0 auto}
+.foot{font-size:.76rem;color:var(--muted);text-align:center;padding-block:24px 8px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0b0b0bea;backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:12px max(14px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.bar .cta{max-width:680px;margin:0 auto;font-size:1.15rem;padding:13px 18px;box-shadow:0 4px 0 var(--red-d)}
+
+.rv.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(26px);opacity:.3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill"><i></i>Vídeo do zero com IA · Windows e Mac</span>
+    <h1>Reels pronto <em>sem gravar</em> <span class="hl">nada</span>.</h1>
+    <p class="lead">Você escreve o tema em uma frase. O Criador IA pesquisa, escreve o roteiro, narra, anima, põe legenda, efeitos, trilha e capa. Este vídeo aqui embaixo foi feito assim.</p>
+    <div class="phone">
+      <video id="vid" src="video.mp4" poster="capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Anúncio do Criador IA, feito pelo próprio Criador IA"></video>
+      <button class="sound" id="snd" type="button">🔊 Ouvir com som</button>
+    </div>
+    <p class="cap">Feito pelo próprio Criador IA a partir de 1 frase.</p>
+    <div class="ctas">
+      <a class="cta buy" href="#oferta">Quero o Criador IA</a>
+      <div class="trust"><span><b>Pix</b> ou cartão</span><span>Download <b>na hora</b></span><span><b>7 dias</b> de garantia</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Sem câmera</span><span>Sem microfone</span><span>Sem editar</span><span>Motion graphics</span><span>Legenda animada</span><span>3 tipos de voz</span><span>Capa pronta</span>
+  <span>Sem câmera</span><span>Sem microfone</span><span>Sem editar</span><span>Motion graphics</span><span>Legenda animada</span><span>3 tipos de voz</span><span>Capa pronta</span>
+</div></div>
+
+<div class="wrap">
+
+  <section class="rv">
+    <p class="eyebrow">Se você quer postar todo dia</p>
+    <h2>Ideia você tem.<br>O que falta é <em>tempo</em>.</h2>
+    <ul class="pain">
+      <li>Não quer aparecer, ou não tem tempo de gravar toda hora.</li>
+      <li>Passa horas no CapCut montando animação, legenda e efeito.</li>
+      <li>Paga editor por vídeo e ainda espera dias.</li>
+      <li>Fica dias sem postar e o perfil esfria.</li>
+    </ul>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Uma frase entra.<br>Um <span class="hl">Reels</span> sai.</h2>
+    <div class="term" aria-label="Exemplo de uso no Claude Code">
+      <div class="top"><i></i><i></i><i></i><span>Claude Code</span></div>
+      <pre id="term"></pre>
+    </div>
+    <ol class="pipe">
+      <li><b>Pesquisa</b><span>Confere os fatos na web antes de escrever.</span></li>
+      <li><b>Roteiro</b><span>Gancho forte nos 2 primeiros segundos.</span></li>
+      <li><b>Voz</b><span>Grátis, a sua clonada ou uma fictícia.</span></li>
+      <li><b>Motion</b><span>Cenas animadas com imagens reais do assunto.</span></li>
+      <li><b>Legenda</b><span>Palavra por palavra, com destaque.</span></li>
+      <li><b>Efeitos</b><span>Whoosh, pop e impacto nas trocas.</span></li>
+      <li><b>Trilha</b><span>Música gerada no PC, sem direito autoral.</span></li>
+      <li><b>Capa</b><span>MP4 9:16 e capa prontos pra postar.</span></li>
+    </ol>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">Você escolhe a voz</p>
+    <h2>Três vozes. <em>Nenhuma</em> gravação.</h2>
+    <div class="voices">
+      <div class="voice"><div class="wv"><i></i><i></i><i></i><i></i><i></i></div><div><b>Voz grátis<span class="tag">sem custo</span></b><span>Voz natural em português, masculina ou feminina. Funciona na hora.</span></div></div>
+      <div class="voice"><div class="wv"><i></i><i></i><i></i><i></i><i></i></div><div><b>A sua voz clonada<span class="tag">Fish Audio</span></b><span>Mande 1 ou 2 áudios seus e todo vídeo sai com a sua voz, sem você gravar o texto.</span></div></div>
+      <div class="voice"><div class="wv"><i></i><i></i><i></i><i></i><i></i></div><div><b>Voz fictícia<span class="tag">criada na hora</span></b><span>Descreva a voz ("narrador grave e animado") e a IA cria uma voz só sua.</span></div></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">No seu estilo</p>
+    <h2>Mostra <span class="hl">até 5 vídeos</span>.<br>Ele pega o jeito.</h2>
+    <div class="refs" aria-hidden="true"><div style="--t:14%"></div><div style="--t:30%"></div><div style="--t:20%"></div><div style="--t:40%"></div><div style="--t:24%"></div></div>
+    <p class="arrow">↓ analisa cores, legenda, ritmo, gancho e duração ↓</p>
+    <div class="style-card"><b>Seu estilo salvo</b><span>Mande de 1 a 5 referências (ou use o estilo pronto). Antes de cada vídeo ele mostra o estilo atual e pergunta o que você quer mudar: cores, duração, tom da fala e efeitos. Ele se inspira, sem copiar logo, texto ou marca de ninguém.</span></div>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">Compare</p>
+    <h2>Por que <em>não</em> fazer na mão</h2>
+    <div class="cmp-wrap">
+      <table>
+        <thead><tr><th></th><th>Fazer na mão</th><th>Contratar editor</th><th class="me">Criador IA</th></tr></thead>
+        <tbody>
+          <tr><td>Precisa gravar</td><td class="n">Sim</td><td class="n">Sim</td><td class="me y">Não</td></tr>
+          <tr><td>Precisa saber editar</td><td class="n">Sim</td><td class="y">Não</td><td class="me y">Não</td></tr>
+          <tr><td>Custo por vídeo</td><td class="m">Seu tempo</td><td class="n">Por vídeo</td><td class="me y">Só o plano do Claude</td></tr>
+          <tr><td>Fica pronto</td><td class="n">Horas</td><td class="n">Dias</td><td class="me y">Menos de 1 h, sozinho</td></tr>
+          <tr><td>Segue o seu estilo</td><td class="m">Se você souber</td><td class="m">Depois de explicar</td><td class="me y">Pelas referências</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">Antes de comprar</p>
+    <h2>O que você <em>precisa</em></h2>
+    <div class="need">
+      <div class="yes"><h3>Precisa ter</h3><ul><li>Windows 10/11 ou Mac (macOS 13 ou mais novo)</li><li>Conta do Claude com Claude Code: plano Pro ou superior (assinatura mensal paga à parte, direto com a Anthropic)</li><li>Internet</li><li>Só para clonar a sua voz ou criar a fictícia: conta e créditos da Fish Audio (pagos à parte)</li></ul></div>
+      <div class="no"><h3>Não precisa</h3><ul><li>Câmera, microfone ou gravar nada</li><li>Saber editar ou programar</li><li>CapCut, Premiere ou After Effects</li></ul></div>
+    </div>
+  </section>
+
+  <section class="rv" id="avisos">
+    <p class="eyebrow">Leia antes de comprar</p>
+    <h2>Avisos <em>importantes</em></h2>
+    <div class="avisos"><ul>
+      <li><b>O Claude Pro é pago à parte.</b> O Criador IA roda dentro do Claude Code, que exige o plano Pro ou superior, assinado direto com a Anthropic. Esse valor não está incluso aqui.</li>
+      <li><b>Cada vídeo usa bastante do limite do seu plano do Claude</b>, porque ele pesquisa, escreve o roteiro e monta de 8 a 12 cenas. No Pro, conte com poucos vídeos por janela de uso. No Max sobra bem mais. Se o limite acabar no meio, espere renovar e diga "continua o vídeo".</li>
+      <li><b>O render leva de 5 a 30 minutos por vídeo</b>, conforme o computador. Roda sozinho, você pode fazer outra coisa.</li>
+      <li><b>A voz clonada e a voz fictícia usam a Fish Audio</b>, com conta e créditos pagos à parte. A voz grátis não tem custo.</li>
+      <li><b>A instalação baixa programas gratuitos</b> (Node, Python, FFmpeg, Git, HyperFrames e, no Mac, o Homebrew) e leva de 10 a 20 minutos. O Windows pode mostrar "O Windows protegeu o computador": clique em "Mais informações" e "Executar assim mesmo". O Mac pode pedir a sua senha.</li>
+      <li><b>Antes de cada vídeo ele faz até 4 perguntas de estilo.</b> Depois faz o resto sozinho.</li>
+      <li><b>Imagens:</b> ele usa as suas fotos e, se faltar, a foto oficial do produto ou da marca, anotando a fonte. Você é responsável pelas imagens que publica. Na dúvida, use as suas.</li>
+      <li><b>Links do Instagram às vezes não baixam.</b> Nesse caso, baixe o vídeo de referência e jogue o arquivo na pasta.</li>
+      <li><b>Suporte pelo Direct do Instagram @ihpavanello</b>, com um print do erro. Uso pessoal: não revenda nem compartilhe o arquivo.</li>
+    </ul></div>
+  </section>
+
+  <section class="rv" id="oferta">
+    <div class="offer"><div class="offer-in">
+      <p class="eyebrow">Pagamento único</p>
+      <div class="price" id="price"><small style="text-decoration:line-through;margin:0 0 6px">de R$ 69,90</small>R$ 19,90<small>super promoção · pagamento único · Pix ou cartão</small></div>
+      <ul>
+        <li>Criador IA completo para instalar no seu PC ou Mac</li>
+        <li>Comando <code>/criar</code> pronto no Claude Code</li>
+        <li>3 opções de voz, legenda animada, efeitos e trilha</li>
+        <li>Instalador para Windows e Mac que configura tudo sozinho, guia em português e lista de problemas comuns</li>
+        <li>Atualizações sem custo</li>
+      </ul>
+      <a class="cta buy" href="#oferta">Comprar agora <small>Pix ou cartão</small></a>
+      <a class="cta" href="https://pay.kiwify.com.br/olKyYkQ" target="_blank" rel="noopener" style="background:#fff;color:#111;box-shadow:0 6px 0 #999">🔥 SUPER PACK: Editor IA + Criador IA <small>os dois por R$ 29,99 · super promoção</small></a>
+      <div class="guar">
+        <svg viewBox="0 0 52 52" fill="none"><path d="M26 3 45 10v14c0 12-8 21-19 25C15 45 7 36 7 24V10z" fill="#ff2d2d1f" stroke="#ff2d2d" stroke-width="2.4"/><text x="26" y="31" text-anchor="middle" fill="#fff6ec" font-family="Inter,sans-serif" font-weight="900" font-size="15">7</text></svg>
+        <p><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso pela própria Kiwify dentro de 7 dias e recebe o dinheiro de volta.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">Dúvidas</p>
+    <h2>Perguntas <em>frequentes</em></h2>
+    <details><summary>Qual a diferença para o Editor IA?</summary><p>O Editor IA edita um vídeo que você gravou. O Criador IA faz o vídeo inteiro do zero, sem você gravar nada: só com o tema.</p></details>
+    <details><summary>Como eu recebo o arquivo?</summary><p>Assim que o pagamento é aprovado, a Kiwify libera o download no seu e-mail. No Pix isso leva poucos segundos.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>O Criador IA não. Você paga uma vez. Mas ele precisa do plano Pro do Claude (ou superior), que é uma assinatura mensal paga à parte, direto com a Anthropic. A voz clonada e a fictícia usam créditos da Fish Audio, cobrados por eles.</p></details>
+    <details><summary>Gasta o meu limite do Claude?</summary><p>Sim, bastante: cada vídeo tem pesquisa, roteiro e de 8 a 12 cenas animadas. No Pro dá para poucos vídeos por janela de uso. Para fazer vários por dia, o plano Max é o mais indicado.</p></details>
+    <details><summary>Quanto tempo leva cada vídeo?</summary><p>Uns minutos para responder as perguntas e o Claude montar as cenas, mais de 5 a 30 minutos de render, conforme o computador. Tudo roda sozinho.</p></details>
+    <details><summary>Funciona no Mac?</summary><p>Funciona no Windows 10/11 e no Mac. O instalador detecta o sistema e instala o que falta.</p></details>
+    <details><summary>Que tipo de vídeo ele faz?</summary><p>Vídeos verticais de motion graphics com imagens reais do assunto: cards, fotos de produto, números, telas de app, listas e textos animados com narração. Ideal para dicas, tutoriais, curiosidades e notícias do seu nicho.</p></details>
+    <details><summary>E se der erro na instalação?</summary><p>Digite /instalar de novo (não apaga nada). O LEIA-ME tem uma lista de problemas comuns. Se continuar, chame @ihpavanello no Direct com um print do erro.</p></details>
+    <details><summary>Preciso saber programar?</summary><p>Não. Você pede o vídeo escrevendo em português, como falaria com um editor.</p></details>
+    <details><summary>Posso revender ou compartilhar?</summary><p>Não. A licença é de uso pessoal.</p></details>
+  </section>
+
+  <section class="final rv">
+    <p class="eyebrow">Seu próximo Reels sai de uma frase</p>
+    <h2>Escreve hoje.<br><span class="hl">Posta hoje.</span></h2>
+    <p class="lead">Digita /criar e o tema. O resto é com o Criador IA.</p>
+    <a class="cta buy" href="#oferta">Quero o Criador IA</a>
+    <div class="trust"><span><b>Pix</b> ou cartão</span><span>Acesso <b>imediato</b></span><span><b>7 dias</b> de garantia</span></div>
+  </section>
+
+  <p class="foot">Criador IA by @ihpavanello · Uso pessoal · Fontes Inter e Playfair Display sob SIL Open Font License</p>
+</div>
+
+<div class="bar"><a class="cta buy" href="#oferta">Quero o Criador IA</a></div>
+
+<script>
+/* >>> Configure aqui <<< */
+const LINK_KIWIFY = "https://pay.kiwify.com.br/HqKdTo2";   // link do checkout da Kiwify
+const PRECO = "R$ 19,90";
+const PARCELA = "";    // o que o checkout da Kiwify mostra (com acréscimo)
+
+if (LINK_KIWIFY !== "#") document.querySelectorAll("a.buy").forEach(a => { a.href = LINK_KIWIFY; a.target = "_blank"; a.rel = "noopener"; });
+if (PARCELA) {
+  document.getElementById("price").innerHTML = `<small style="margin:0 0 6px;font-size:1rem;color:var(--cream)">por apenas</small>${PARCELA}<small>ou <b style="color:var(--cream)">${PRECO} à vista</b> no Pix ou cartão<br>*parcelamento no cartão com acréscimo</small>`;
+  document.querySelectorAll(".trust").forEach(t => t.insertAdjacentHTML("afterbegin", `<span><b>${PARCELA}</b>*</span>`));
+  document.querySelector(".bar a").innerHTML = `Quero o Criador IA <small>${PARCELA}</small>`;
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Vídeo: começa mudo (regra do navegador); o botão liga o som e volta pro início */
+(function(){
+  const v = document.getElementById("vid"), b = document.getElementById("snd");
+  if (reduce) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+  b.addEventListener("click", () => {
+    if (v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(()=>{}); b.textContent = "🔇 Tirar o som"; }
+    else { v.muted = true; b.textContent = "🔊 Ouvir com som"; }
+  });
+})();
+
+/* Terminal digitando */
+(function(){
+  const el = document.getElementById("term");
+  const script = [
+    ["u","> /criar 3 apps que salvam a bateria"],
+    ["","🎬 Criador IA by @ihpavanello"],
+    ["","✓ pesquisa: 3 fontes conferidas"],
+    ["","✓ roteiro: 9 cenas, gancho em 2 s"],
+    ["","✓ voz: a sua, clonada (27 s)"],
+    ["","✓ motion, legenda, 26 efeitos e trilha"],
+    ["g","✓ pronto: 2 - prontos/3-apps-bateria.mp4 + capa"]
+  ];
+  const full = script.map(([c,t])=>`<span class="${c}">${t}</span>`).join("\n");
+  el.innerHTML = full;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  let started = false;
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting || started) return; started = true;
+    let line = 0, ch = 0; const done = [];
+    (function step(){
+      if (line >= script.length) { setTimeout(()=>{ started=false; }, 5000); return; }
+      const [c,t] = script[line]; ch++;
+      el.innerHTML = done.join("\n") + (done.length?"\n":"") + `<span class="${c}">${t.slice(0,ch)}</span>`;
+      if (ch >= t.length){ done.push(`<span class="${c}">${t}</span>`); line++; ch=0; setTimeout(step, line===1?500:340); }
+      else setTimeout(step, line===0?60:12);
+    })();
+  }, {threshold:.5});
+  io.observe(el);
+})();
+
+/* Entrada das seções */
+(function(){
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.boundingClientRect.top > 0){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".rv").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); });
+})();
+</script>

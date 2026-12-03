@@ -1,0 +1,288 @@
+<title>Super Pack IA by @ihpavanello</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&family=Geist:wght@400;500;600;800;900&family=Geist+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: coluna única mobile-first (quem chega pelo DM/Reels). Mesmo mundo do vídeo "Xiaomi 18 em take único": lima + serif itálica, faixas escuras e claras que se alternam como no vídeo. Visual único escuro por escolha (identidade @ihpavanello). */
+:root{
+  --ink:#0d0e10;
+  --ink2:#17191d;
+  --panel:#1d2026;
+  --line:#2d3038;
+  --paper:#f2f0ea;
+  --paper-ink:#141414;
+  --text:#f4f4f0;
+  --muted:#a9acb4;
+  --lime:#D4FF00;
+  --lime-d:#8fae00;
+  --red:#ff4d4d;
+  --ok:#22c55e;
+  --display:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"Geist Mono","JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.6;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:64px}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.025em;text-wrap:balance;font-weight:900}
+h1{font-size:clamp(2.7rem,11.5vw,4.6rem)}
+h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:24px}
+em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--lime)}
+p{margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:99px;padding:6px 14px;margin-bottom:16px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#111}
+.lead{font-size:1.1rem;color:var(--muted);max-width:60ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--lime);white-space:nowrap}
+
+/* faixa clara (escuro <-> claro como no vídeo) */
+.light{background:var(--paper);color:var(--paper-ink)}
+.light .lead,.light .muted{color:#555}
+.light em{color:#5a6b00}
+.light code{background:#fff;border-color:#ddd;color:#3d4a00}
+.wave{display:block;width:100%;height:40px}
+
+/* HERO */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:40px;background:radial-gradient(60% 40% at 50% 30%,#d4ff0022,transparent 70%),var(--ink)}
+.hero .wrap{display:grid;gap:22px}
+.phone{justify-self:center;position:relative;width:min(320px,82vw);max-width:100%;aspect-ratio:9/16;border-radius:36px;overflow:hidden;border:10px solid #23262c;background:#000;box-shadow:0 40px 90px -30px #d4ff0055}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:800 .85rem var(--display);background:var(--lime);color:#111;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 20px #0008;white-space:nowrap}
+.sound:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.vcap{font-size:.84rem;color:var(--muted);text-align:center;margin-top:-8px}
+
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--lime);color:#111;font:900 1.3rem/1.15 var(--display);letter-spacing:-.01em;text-decoration:none;padding:18px 22px;border-radius:16px;box-shadow:0 6px 0 var(--lime-d);transition:transform .1s,box-shadow .1s;position:relative;overflow:hidden;text-align:center}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff99,transparent);animation:shine 3.2s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--lime-d)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--lime-d)}
+.cta:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.cta small{font:600 .82rem var(--display)}
+.cta.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
+.cta.ghost::after{display:none}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.trust b{color:var(--text)}
+
+/* OFERTAS: os 3 arquivos */
+.offers{display:grid;gap:14px}
+.offer{background:#fff;border:2px solid #e3e1d9;border-radius:20px;padding:22px;display:grid;gap:10px;grid-template-columns:64px 1fr auto;align-items:center}
+.offer .ic{width:64px;height:76px;border-radius:12px;display:grid;place-items:center;font:900 .95rem var(--mono);color:#111}
+.offer .ic.ed{background:linear-gradient(#ffd23f,#e0a800)}
+.offer .ic.cr{background:linear-gradient(#ff6b6b,#c92a2a);color:#fff}
+.offer .ic.sp{background:var(--lime)}
+.offer b{font-size:1.1rem;display:block;line-height:1.25}
+.offer span{font-size:.9rem;color:#555;display:block}
+.offer .pr{text-align:right;font-variant-numeric:tabular-nums}
+.offer .pr s{display:block;font-size:.8rem;color:#999}
+.offer .pr strong{font-size:1.35rem;font-weight:900;white-space:nowrap}
+.offer a.mini{grid-column:1/-1;display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:12px;border:2px solid #111;color:#111}
+.offer a.mini:focus-visible{outline:3px solid #111;outline-offset:2px}
+.offer.star{background:#111;color:var(--text);border-color:var(--lime);box-shadow:0 20px 50px -20px #8fae00}
+.offer.star span{color:var(--muted)}
+.offer.star .pr s{color:#777}
+.offer.star .pr strong{color:var(--lime);font-size:1.6rem}
+.offer.star a.mini{background:var(--lime);border-color:var(--lime)}
+.tag{display:inline-block;font:700 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:99px;padding:3px 9px;margin-bottom:6px}
+@media (max-width:440px){.offer{grid-template-columns:52px 1fr}.offer .ic{width:52px;height:62px}.offer .pr{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}}
+
+/* PASSO A PASSO */
+.steps{list-style:none;margin:0;padding:0;display:grid;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:25px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--lime),var(--line))}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding-block:12px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);font:900 1.4rem/52px var(--display);height:52px;text-align:center;color:#111;background:var(--lime);border-radius:50%;box-shadow:0 0 0 6px var(--ink)}
+.steps li>div{min-width:0;padding-top:4px}
+.steps b{display:block;font-size:1.08rem}
+.steps span{color:var(--muted);font-size:.96rem}
+.steps .grp{grid-column:1/-1;font:700 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);padding:18px 0 2px 68px;counter-increment:none}
+.steps .grp::before{display:none}
+.term{margin-top:22px;background:#08090b;border:1px solid var(--line);border-radius:14px;font-family:var(--mono);font-size:.86rem;overflow-x:auto}
+.term .top{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.72rem}
+.term .top i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term .top span{margin-left:8px}
+.term pre{margin:0;padding:14px 16px;color:var(--muted);white-space:pre-wrap}
+.term .u{color:var(--text)}.term .g{color:var(--ok)}.term .o{color:#d97757}
+
+/* PRECISA */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.need div{background:#fff;border-radius:16px;padding:20px;min-width:0;border:1px solid #e3e1d9}
+.need h3{margin:0 0 10px;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#777}
+.need ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.need .yes li::marker{content:"✓  ";color:#1a7f37}
+.need .no li::marker{content:"✕  ";color:#c33}
+.pro{margin-top:14px;background:#fff;border:3px solid #d97757;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.pro strong{font:900 2.4rem/1 var(--display);color:#111}
+.pro p{font-size:.95rem;color:#444}
+.avisos{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:14px;padding:20px 20px 20px 18px}
+.avisos ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.avisos li{color:var(--muted);line-height:1.5}
+.avisos li b{color:var(--text)}
+.avisos li::marker{color:var(--lime)}
+
+.guar{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.guar strong{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--lime);display:grid;place-items:center;font:900 1.7rem var(--display);color:var(--lime)}
+.guar p{font-size:.94rem;color:var(--muted)}.guar b{color:var(--text)}
+
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{cursor:pointer;font-weight:700;font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:900;font-size:1.4rem;line-height:1;color:var(--lime);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+details p{color:var(--muted);margin-top:10px}
+
+.final{text-align:center;display:grid;gap:20px}
+.final .lead{margin:0 auto}
+.foot{font-size:.76rem;color:var(--muted);text-align:center;padding-block:24px 8px}
+.sig{font:800 1.2rem var(--display);text-align:center}.sig i{color:var(--lime);font-style:normal}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0d0e10ea;backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:12px max(14px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.bar .cta{max-width:720px;margin:0 auto;font-size:1.12rem;padding:13px 18px;box-shadow:0 4px 0 var(--lime-d)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">Super promoção</span>
+    <h1>Edita <em>sozinho.</em><br>Cria do <em>zero.</em></h1>
+    <p class="lead">O Super Pack junta os dois agentes de vídeo com IA do @ihpavanello: o <b>Editor IA</b>, que edita o teu vídeo bruto, e o <b>Criador IA</b>, que faz o vídeo inteiro só com uma frase. Assiste o tutorial: em 1 minuto tu entende como compra, instala e usa.</p>
+    <div class="phone">
+      <video id="vid" src="video.mp4" poster="capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tutorial do Super Pack: o que é, como compra, instala e usa"></video>
+      <button class="sound" id="snd" type="button">🔊 Assistir com som</button>
+    </div>
+    <p class="vcap">Tutorial completo · 1min15</p>
+    <a class="cta buy-sp" href="#ofertas">Quero o Super Pack <small>Editor IA + Criador IA · R$ 29,99</small></a>
+    <div class="trust"><span><b>Pix</b> ou cartão</span><span>Acesso <b>na hora</b></span><span><b>7 dias</b> de garantia</span></div>
+  </div>
+</header>
+
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ink)"><path d="M0 40 C200 0 400 0 600 20 C800 40 1000 40 1200 8 L1200 40 Z" fill="var(--paper)"/></svg>
+<div class="light">
+  <div class="wrap">
+    <section id="ofertas" style="padding-top:36px">
+      <span class="pill">Os 3 arquivos</span>
+      <h2>Escolhe o <em>teu.</em></h2>
+      <p class="lead" style="margin-bottom:22px">Cada agente pode ser comprado sozinho. No Super Pack tu leva os dois e economiza.</p>
+      <div class="offers">
+        <div class="offer star">
+          <div class="ic sp">PACK</div>
+          <div><span class="tag">Mais escolhido</span><b>Super Pack IA</b><span>Editor IA + Criador IA, um arquivo só</span></div>
+          <div class="pr"><s>de R$ 139,80</s><strong>R$ 29,99</strong></div>
+          <a class="mini" id="buy-pack" href="https://pay.kiwify.com.br/olKyYkQ" target="_blank" rel="noopener">Quero o Super Pack</a>
+        </div>
+        <div class="offer">
+          <div class="ic ed">ZIP</div>
+          <div><b>Editor IA</b><span>Edita o teu vídeo bruto: corta pausas, legenda, zoom e efeitos</span></div>
+          <div class="pr"><s>de R$ 69,90</s><strong>R$ 19,90</strong></div>
+          <a class="mini" href="https://pay.kiwify.com.br/9DQ11Fi" target="_blank" rel="noopener">Só o Editor IA</a>
+        </div>
+        <div class="offer">
+          <div class="ic cr">ZIP</div>
+          <div><b>Criador IA</b><span>Cria o vídeo do zero com uma frase: roteiro, voz, motion e legenda</span></div>
+          <div class="pr"><s>de R$ 69,90</s><strong>R$ 19,90</strong></div>
+          <a class="mini" href="https://pay.kiwify.com.br/HqKdTo2" target="_blank" rel="noopener">Só o Criador IA</a>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:14px">Pagamento único na Kiwify, no Pix ou no cartão. Quer ver cada um em detalhe? <a href="../editor/" target="_blank" rel="noopener" style="color:#3d4a00">página do Editor IA</a> · <a href="../criador/" target="_blank" rel="noopener" style="color:#3d4a00">página do Criador IA</a></p>
+    </section>
+
+    <section style="padding-top:8px">
+      <span class="pill">Antes de comprar</span>
+      <h2>Tu vai <em>precisar</em> do Claude Pro</h2>
+      <p class="lead">Os dois agentes rodam dentro do <b>Claude Code</b>, o programa da Anthropic. Ele só funciona com uma conta do Claude paga.</p>
+      <div class="pro"><strong>Pro</strong><p><b>Plano Pro ou superior</b> (Max). É uma assinatura mensal paga à parte, direto na Anthropic, em claude.ai. Esse valor não está incluso no Super Pack. O plano grátis não roda o Claude Code.</p></div>
+      <div class="need" style="margin-top:14px">
+        <div class="yes"><h3>Precisa ter</h3><ul><li>Windows 10/11 ou Mac (macOS 13 ou mais novo)</li><li>Conta do Claude no plano Pro ou superior</li><li>Internet para instalar</li><li>Só para clonar a tua voz no Criador: conta da Fish Audio (paga à parte)</li></ul></div>
+        <div class="no"><h3>Não precisa</h3><ul><li>Saber editar vídeo ou programar</li><li>CapCut, Premiere ou After Effects</li><li>Câmera, no Criador IA</li></ul></div>
+      </div>
+    </section>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ink)"><path d="M0 0 C200 40 400 40 600 20 C800 0 1000 0 1200 32 L1200 0 L0 0 Z" fill="var(--paper)"/></svg>
+
+<div class="wrap">
+  <section>
+    <span class="pill">Tutorial</span>
+    <h2>Da compra ao <em>primeiro vídeo</em></h2>
+    <ol class="steps">
+      <li class="grp">Comprar</li>
+      <li><div><b>Toca em "Quero o Super Pack"</b><span>Tu vai para o checkout seguro da Kiwify. Paga no Pix (libera em segundos) ou no cartão.</span></div></li>
+      <li><div><b>Abre o e-mail de acesso</b><span>A Kiwify manda um e-mail com o acesso à área de membros. Entra com o mesmo e-mail da compra.</span></div></li>
+      <li><div><b>Baixa o arquivo do Super Pack</b><span>Na aula "Baixe o Super Pack", clica no anexo <code>Super Pack by ihpavanello.zip</code>. Dentro dele vêm dois zips: o do Editor IA e o do Criador IA.</span></div></li>
+      <li class="grp">Instalar (faz uma vez só)</li>
+      <li><div><b>Extrai cada zip</b><span>Botão direito em cada um e <b>Extrair Tudo</b>. Pode deixar na Área de Trabalho. No Mac é só dar dois cliques no zip.</span></div></li>
+      <li><div><b>Roda o instalador</b><span>Abre a pasta e dá dois cliques em <code>INSTALAR.bat</code> no Windows, ou em <code>INSTALAR.command</code> no Mac. Ele baixa e configura tudo sozinho em 10 a 20 minutos. A janela preta é normal.</span></div></li>
+      <li><div><b>Entra na tua conta Pro</b><span>No fim, o Claude Code abre e pede login. Entra com a conta do Claude do plano Pro.</span></div></li>
+      <li class="grp">Usar</li>
+      <li><div><b>Para editar: Editor IA</b><span>Joga o vídeo cru na pasta <code>1 - brutos</code>, abre o Claude Code na pasta do Editor e digita <code>/editar</code>. Ele faz 4 perguntas de estilo e entrega em <code>3 - prontos</code>.</span></div></li>
+      <li><div><b>Para criar do zero: Criador IA</b><span>Abre o Claude Code na pasta do Criador e digita <code>/criar</code> + o tema. Ele pesquisa, escreve, narra, anima e entrega o MP4 com a capa em <code>2 - prontos</code>.</span></div></li>
+      <li><div><b>Posta</b><span>O vídeo sai em 9:16, pronto para Reels, TikTok e Shorts.</span></div></li>
+    </ol>
+    <div class="term" aria-label="Exemplo dos dois comandos no Claude Code">
+      <div class="top"><i></i><i></i><i></i><span>Claude Code</span></div>
+<pre><span class="u">&gt; /editar</span>
+<span class="o">● Editor IA</span>  cortei 14 pausas, legenda, zoom e efeitos
+<span class="g">✓ pronto: 3 - prontos/video-final.mp4</span>
+
+<span class="u">&gt; /criar 3 apps que salvam a bateria</span>
+<span class="o">● Criador IA</span>  pesquisa, roteiro, voz, motion e trilha
+<span class="g">✓ pronto: 2 - prontos/3-apps-bateria.mp4 + capa</span></pre>
+    </div>
+  </section>
+
+  <section id="avisos" style="padding-top:0">
+    <span class="pill">Leia antes</span>
+    <h2>Avisos <em>importantes</em></h2>
+    <div class="avisos"><ul>
+      <li><b>O Claude Pro é pago à parte.</b> Os agentes rodam no Claude Code, que exige o plano Pro ou superior, assinado direto com a Anthropic. Esse valor não está incluso.</li>
+      <li><b>Cada vídeo usa o limite do teu plano do Claude.</b> O Criador IA usa bastante (pesquisa, roteiro e de 8 a 12 cenas). Se o limite acabar, espera renovar e pede "continua".</li>
+      <li><b>A instalação baixa programas gratuitos</b> (Python, Node, FFmpeg, Git e o Claude Code). O Windows pode mostrar "O Windows protegeu o computador": clica em "Mais informações" e "Executar assim mesmo". O Mac pode pedir a tua senha.</li>
+      <li><b>O render do Criador IA leva de 5 a 30 minutos</b>, conforme o computador. Roda sozinho.</li>
+      <li><b>Voz clonada e voz fictícia do Criador usam a Fish Audio</b>, com créditos pagos à parte. A voz grátis não tem custo.</li>
+      <li><b>O resultado do Editor depende da gravação.</b> Áudio limpo dá legenda e cortes melhores.</li>
+      <li><b>Suporte pelo Direct do Instagram @ihpavanello</b>, com um print do erro. Uso pessoal: não revenda nem compartilhe os arquivos.</li>
+    </ul></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="guar"><strong>7</strong><p><b>Garantia de 7 dias.</b> Não curtiu? Pede o reembolso pela própria Kiwify dentro de 7 dias e recebe o dinheiro de volta.</p></div>
+  </section>
+
+  <section style="padding-top:0">
+    <span class="pill">Dúvidas</span>
+    <h2>Perguntas <em>frequentes</em></h2>
+    <details><summary>O que vem no Super Pack?</summary><p>Um arquivo zip com os dois agentes completos: o Editor IA e o Criador IA, cada um com o seu instalador para Windows e Mac, guia em português e lista de problemas comuns.</p></details>
+    <details><summary>Preciso pagar o Claude?</summary><p>Sim. Os dois rodam no Claude Code, que precisa do plano Pro ou superior do Claude. É uma assinatura mensal paga direto na Anthropic, à parte do Super Pack.</p></details>
+    <details><summary>Tem mensalidade no Super Pack?</summary><p>Não. Tu paga uma vez e os dois agentes são teus, com atualizações sem custo.</p></details>
+    <details><summary>Qual a diferença entre o Editor e o Criador?</summary><p>O Editor IA edita um vídeo que tu gravou. O Criador IA faz o vídeo inteiro do zero, sem gravar nada, só com o tema.</p></details>
+    <details><summary>Funciona no celular?</summary><p>Não. Funciona no computador com Windows 10/11 ou Mac (macOS 13 ou mais novo).</p></details>
+    <details><summary>Como recebo o arquivo?</summary><p>Logo depois do pagamento, a Kiwify manda o acesso por e-mail. No Pix leva poucos segundos.</p></details>
+    <details><summary>E se der erro na instalação?</summary><p>Roda o instalador de novo (não apaga nada). Se continuar, chama @ihpavanello no Direct com um print do erro.</p></details>
+  </section>
+
+  <section class="final" style="padding-top:0">
+    <h2>Grava menos.<br><em>Posta mais.</em></h2>
+    <p class="lead">Editor IA + Criador IA num pacote só, com 7 dias de garantia.</p>
+    <a class="cta buy-sp" href="https://pay.kiwify.com.br/olKyYkQ" target="_blank" rel="noopener">Quero o Super Pack <small>R$ 29,99 · Pix ou cartão</small></a>
+    <p class="sig">@ ih <i>⚡</i> pavanello</p>
+  </section>
+
+  <p class="foot">Super Pack IA by @ihpavanello · Uso pessoal · Claude e Claude Code são produtos da Anthropic, contratados à parte.</p>
+</div>
+
+<div class="bar"><a class="cta buy-sp" href="https://pay.kiwify.com.br/olKyYkQ" target="_blank" rel="noopener">Quero o Super Pack <small>R$ 29,99</small></a></div>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){
+  const v = document.getElementById("vid"), b = document.getElementById("snd");
+  if (reduce) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+  b.addEventListener("click", () => {
+    if (v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(()=>{}); b.textContent = "🔇 Tirar o som"; }
+    else { v.muted = true; b.textContent = "🔊 Assistir com som"; }
+  });
+})();
+</script>
