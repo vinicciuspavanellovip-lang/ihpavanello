@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O prompt da animação | @ihpavanello</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0d16;color:#e8e9f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:28px 18px 60px}
+main{max-width:720px;margin:0 auto}
+.tag{display:inline-block;background:#1b1d2e;border:1px solid #2c2f4a;border-radius:30px;padding:6px 14px;font-size:14px;color:#aab1ff}
+h1{font-size:30px;line-height:1.15;margin:18px 0 10px}
+h1 b{background:linear-gradient(90deg,#6f7dff,#c7cdff);-webkit-background-clip:text;color:transparent}
+p{color:#b9bdd8;margin:8px 0}
+h2{font-size:19px;margin:30px 0 10px;color:#fff}
+ol{padding-left:22px;color:#b9bdd8}li{margin:6px 0}
+.box{background:#141625;border:1px solid #2c2f4a;border-radius:16px;padding:18px;margin-top:12px}
+pre{white-space:pre-wrap;font:14px/1.55 ui-monospace,Consolas,monospace;color:#dfe2ff}
+button{position:sticky;top:10px;float:right;margin:-6px -6px 8px 8px;background:#2f55ff;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px}
+.cta{display:block;text-align:center;margin-top:34px;background:#1b1d2e;border:1px solid #3a3f66;border-radius:16px;padding:18px;color:#fff;text-decoration:none}
+.cta b{color:#aab1ff}
+footer{margin-top:30px;text-align:center;color:#6b7090;font-size:13px}
+</style></head><body><main>
+<span class="tag">⚡ @ihpavanello</span>
+<h1>O prompt da animação que o <b>Claude</b> fez</h1>
+<p>Essa animação de 15 segundos não foi feita em After Effects. Foi feita em código, pelo Claude. Copie o prompt abaixo e cole no Claude (o Claude Code é o melhor lugar: ele cria os arquivos e renderiza sozinho).</p>
+<h2>Como usar</h2>
+<ol><li>Abra o Claude Code numa pasta vazia.</li><li>Cole o prompt e troque o que está entre [colchetes].</li><li>Ele cria a animação em HTML, renderiza em MP4 60fps e gera os efeitos sonoros.</li></ol>
+<h2>O prompt</h2>
+<div class="box"><button id="cp">Copiar</button><pre id="pr">Crie uma animação de UI em código, pronta para Reels: 1080x1920 (9:16), 60fps, 15 segundos.
+
+COMO CONSTRUIR
+- Um único index.html com uma função render(t) pura: tudo na tela é calculado a partir do tempo t. Assim o vídeo é renderizado quadro a quadro, sem pulos.
+- Um script Python com Playwright que chama render(frame/60) em cada quadro, tira screenshot e manda para o ffmpeg (libx264, crf 17, yuv420p).
+- Um script Python com numpy que sintetiza os efeitos sonoros no tempo exato de cada evento + uma batida leve de 120 BPM. Junte tudo em -14 LUFS.
+
+ESTÉTICA
+- Fundo azul-marinho escuro, brilhos azuis desfocados, cards de vidro escuro com borda clara e cantos de 40px, fonte sans grossa, textos de no mínimo 54px.
+- Câmera nunca parada: deriva leve, zoom de +7% em cada clique e puxada leve na direção do cursor.
+- Cursor de mãozinha que se move com easing e "aperta" ao clicar.
+- Nada de corte seco: cada tela vira a próxima por morph, wipe circular ou desfoque.
+
+ROTEIRO (15s)
+0,0–1,5s  Gancho em texto grande, palavra por palavra: "[O Claude fez essa animação em código 🤯]". Depois encolhe e vira uma pílula fixa no topo.
+1,5–3,0s  Wipe circular para tela clara. Logo de [app] estoura com flash pastel, o nome se revela ao lado.
+3,0–4,6s  Botão "+ Novo" com brilho azul. Cursor entra, halo pulsa, clique, o botão enche de azul e uma onda circular escurece a tela.
+4,6–6,3s  Menu de vidro com 3 itens (Enviar arquivo, Enviar pasta, Tirar foto). O destaque sobe até "Enviar arquivo". Clique.
+6,3–7,3s  O menu gira em 3D e vira um card "Enviar arquivo" com feixe roxo de upload.
+7,3–8,9s  O card vira uma barra azul que abre um diálogo "Nova pasta". Digita "[Meus projetos]". Clique em Enviar.
+8,9–9,9s  Card "Enviando seus arquivos" com duas barras enchendo de verde.
+9,9–10,8s Vira bolha verde, depois check desenhado + "Sucesso!".
+10,8–15s  Foto de perfil com anel colorido, [@seuperfil], Seguir → Seguindo com clique. Depois "Comente [PALAVRA]" gigante pulsando na batida e uma linha com o que a pessoa recebe. Os últimos 0,3s voltam à cor do primeiro quadro (loop).
+
+ENTREGA
+Mostre 12 quadros de conferência antes de renderizar. Confira: nenhum texto cortado, cursor no botão certo, nada cobre nada, conteúdo entre y=150 e y=1550.</pre></div>
+<a class="cta" href="https://vinicciuspavanellovip-lang.github.io/ihpavanello/criador/">Não quer montar sozinho? <b>Conheça o Criador IA</b>: vídeo do zero só com um prompt →</a>
+<footer>Feito por @ihpavanello</footer>
+</main>
+<script>document.getElementById('cp').onclick=e=>{navigator.clipboard.writeText(document.getElementById('pr').textContent);e.target.textContent='Copiado ✓';setTimeout(()=>e.target.textContent='Copiar',1800)}</script>
+</body></html>
