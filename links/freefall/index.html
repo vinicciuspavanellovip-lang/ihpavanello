@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freefall: a IA que ouve você, vê a tela e clica, com código aberto · @ihpavanello</title><meta name="description" content="O que é, como instalar no Mac, no Windows e no Linux, as permissões que ele pede, os cuidados e comandos prontos pra testar.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Freefall: a IA que ouve você, vê a tela e clica, com código aberto</h1>
+<p class="meta">IA no computador · 23/12/2026</p>
+<a class="video" href="https://www.instagram.com/ihpavanello/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Freefall é um agente de voz e tela. Você fala ou escreve um pedido, ele olha a sua tela e faz os cliques e a digitação. O código é aberto (licença MIT) e o projeto se apresenta como alternativa ao Skydive, da OpenAI. Não é um produto da OpenAI.</p><p>A primeira versão foi publicada em 14/12/2026 às 21h03 (horário de Brasília), poucas horas depois da notícia do Skydive. Em 23/12/2026 o repositório tinha 40.993 estrelas.</p><p>No app do Mac, o modo padrão se chama Background: ele trabalha dentro de um aplicativo e o seu ponteiro não sai do lugar, então você continua usando o computador em outro.</p><p>Ele funciona com OpenAI, Anthropic (Claude), Google Gemini, OpenRouter ou com um modelo rodando na sua máquina, pelo Ollama ou LM Studio. O programa não cobra nada, mas o modelo pode cobrar: com chave de API, você paga o uso direto à empresa do modelo. Com modelo local, não.</p><p>O app completo é o do Mac: macOS 14 ou mais novo, com chip Apple (M1 em diante). Mac com Intel não é suportado. Windows e Linux estão em prévia, e o próprio projeto avisa que ainda têm arestas. Não instalamos o programa: este guia segue o repositório oficial, versão 0.3.0, conferido em 23/12/2026.</p></div>
+<h2>Instalar e fazer o primeiro teste</h2><ol><li><h3>1. Baixe só do lugar oficial</h3><p>Já existem cópias com o mesmo nome. Use a página de versões do repositório walidboulanouar/freefall.</p><div class="cmd"><code>https://github.com/walidboulanouar/freefall/releases/latest</code><button type="button">Copiar</button></div></li><li><h3>2. Mac: confira o arquivo antes de abrir</h3><p>Baixe também o arquivo SHA256SUMS da mesma versão, abra o Terminal na pasta dos downloads e rode a linha abaixo. Tem que aparecer OK ao lado de Freefall-macOS.dmg.</p><div class="cmd"><code>shasum -a 256 -c SHA256SUMS --ignore-missing</code><button type="button">Copiar</button></div></li><li><h3>3. Mac: instale o app</h3><p>Baixe Freefall-macOS.dmg, arraste o Freefall para Aplicativos e abra uma vez. O macOS vai dizer que não conseguiu verificar o app, porque ele ainda não tem a assinatura da Apple. Se você baixou do lugar oficial e quer continuar, abra Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim. Só acontece na primeira vez.</p></li><li><h3>4. Windows: prévia</h3><p>Baixe Freefall-windows-x64.msi. O instalador ainda não é assinado, então o SmartScreen pode avisar. Antes de abrir, rode a linha abaixo no PowerShell, na pasta do arquivo, e compare o código com a linha dele no SHA256SUMS. Se for diferente, apague. A prévia funciona pelo terminal, não tem o app completo do Mac.</p><div class="cmd"><code>Get-FileHash Freefall-windows-x64.msi -Algorithm SHA256</code><button type="button">Copiar</button></div></li><li><h3>5. Linux: prévia</h3><p>Baixe Freefall-linux-x86_64.AppImage e confira com o SHA256SUMS. Depois libere e rode com as linhas abaixo. Aberto assim, sem mais nada, ele só confere a conexão e fecha.</p><div class="cmd"><code>sha256sum -c SHA256SUMS --ignore-missing
+chmod +x Freefall-linux-x86_64.AppImage
+./Freefall-linux-x86_64.AppImage</code><button type="button">Copiar</button></div></li><li><h3>6. Escolha o modelo</h3><p>No Mac, a primeira abertura pergunta qual modelo usar e pede a chave dele, que fica guardada nas Chaves do sistema. Sem chave, escolha Demo, que é uma demonstração pronta, ou Local, que usa o Ollama. Crie uma chave só para o Freefall e ponha um limite de gasto no site do modelo.</p></li><li><h3>7. Dê as três permissões, sabendo o que são</h3><p>Gravação de Tela: ele vê o que está aberto. Acessibilidade: ele clica e digita. Microfone: ele ouve você enquanto o atalho está apertado. A permissão tem que ir para o Freefall, não para o Terminal. Depois da Gravação de Tela, escolha Sair e Reabrir.</p></li><li><h3>8. Comece no modo Dry-run</h3><p>Nesse modo ele mostra onde iria clicar e não clica em nada. Quando estiver confiante, passe para o Background. O modo Drive usa o seu mouse de verdade e precisa ser liberado nos ajustes.</p></li><li><h3>9. Fale o pedido</h3><p>Segure Control + Espaço, fale e solte. Para parar tudo, aperte Esc duas vezes seguidas.</p></li><li><h3>10. Comandos simples para testar</h3><p>Estes estão na lista do projeto, em inglês. Um de cada vez.</p><div class="cmd"><code>scroll down
+open Safari
+open the Downloads folder
+next tab
+zoom in
+type &quot;hello&quot;</code><button type="button">Copiar</button></div></li><li><h3>11. Pedidos em português para testar</h3><p>São ideias nossas, sem nada que envie, apague ou pague. O resultado muda conforme o modelo.</p><div class="cmd"><code>Abra o Calendário e me diga o que tem na sexta.
+Crie uma nota com o título Ideias e escreva três linhas de exemplo.
+Procure na pasta Downloads os arquivos PDF e me diga os nomes. Não mova nada.
+Nesta planilha, escreva feito na coluna situação das três primeiras linhas.
+Me mostre onde eu clico para mudar o fundo de tela. Não clique por mim.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/walidboulanouar/freefall">Freefall: repositório oficial (em inglês)</a><a href="https://github.com/walidboulanouar/freefall/releases/latest">Baixar: versões oficiais e SHA256SUMS</a><a href="https://freefall.run">Site do projeto</a><a href="https://github.com/walidboulanouar/freefall#what-leaves-your-computer">O que sai do seu computador (em inglês)</a><a href="https://github.com/walidboulanouar/freefall#safety">Regras de segurança do projeto (em inglês)</a><a href="https://ollama.com">Ollama: rodar modelo no próprio computador</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Enquanto está ligado, ele manda a sua tela, a sua voz e o texto do app em uso para a empresa do modelo que você escolheu. Feche banco, documentos, conversas e senhas antes. O modo Private limita a um aplicativo só, e um modelo local evita o envio.</li><li>No padrão, ele pede confirmação antes de enviar, apagar, pagar ou usar senha. Não desligue essa trava, e leia o que ele vai fazer antes de confirmar.</li><li>Um texto numa página ou num e-mail pode tentar dar ordens ao agente. Não deixe ele sozinho em site ou mensagem de desconhecido.</li><li>Não use no computador do trabalho sem autorização.</li><li>É um projeto novo, sem assinatura da Apple nem da Microsoft. Se isso incomoda, espere a versão assinada, que está nos planos deles.</li><li>Para desinstalar no Mac, apague o app e tire o Freefall das três permissões em Privacidade e Segurança.</li><li>Este site não tem ligação com o Freefall, com a OpenAI nem com os outros modelos citados.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
