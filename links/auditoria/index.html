@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audite as instruções do seu Claude Code · @ihpavanello</title><meta name="description" content="Um comando oficial que procura regra velha, contradição e caminho que não existe mais.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Audite as instruções do seu Claude Code</h1>
+<p class="meta">Claude Code · 22/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhRcFO0qZJ0/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Com o tempo a gente vai empilhando instrução: um CLAUDE.md aqui, uma skill ali, uma regra que servia para um modelo antigo. Uma parte disso passa a atrapalhar.</p><p>O Claude Code tem uma auditoria para isso. Ela lê os seus arquivos de instrução, monta um relatório e propõe as mudanças. Nada é alterado até você mandar aplicar.</p></div>
+<h2>Passo a passo</h2><ol><li><h3>1. Atualize o Claude Code</h3><p>A auditoria pede a versão 2.1.283 ou mais nova.</p><div class="cmd"><code>claude update</code><button type="button">Copiar</button></div></li><li><h3>2. Faça uma cópia</h3><p>Copie o CLAUDE.md e a pasta .claude do projeto para outro lugar antes de mexer.</p></li><li><h3>3. Rode a auditoria</h3><p>Abra o Claude Code na pasta do projeto e digite:</p><div class="cmd"><code>/doctor prompt-audit</code><button type="button">Copiar</button></div></li><li><h3>4. Ou confira um arquivo só</h3><p>Passe o caminho no fim do comando.</p><div class="cmd"><code>/doctor prompt-audit CLAUDE.md</code><button type="button">Copiar</button></div></li><li><h3>5. Leia antes de aceitar</h3><p>Confira cada sugestão e peça para aplicar só as que fazem sentido no seu projeto.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://code.claude.com/docs/en/commands">Comandos do Claude Code (documentação oficial)</a><a href="https://code.claude.com/docs/en/memory">Como o Claude lembra do seu projeto (documentação oficial)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>A auditoria usa o seu limite do Claude, como qualquer conversa.</li><li>Comandos e versões mudam. Se não funcionar, confira a documentação oficial acima.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
