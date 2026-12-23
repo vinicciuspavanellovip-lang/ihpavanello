@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A licença que libera o código pra todo mundo, menos pra Anthropic · @ihpavanello</title><meta name="description" content="O que a MIT + NO CLAUDE permite, o que ela proíbe, os dois lados da briga e as opções abertas pra testar.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>A licença que libera o código pra todo mundo, menos pra Anthropic</h1>
+<p class="meta">IA e código aberto · 22/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhRqziCzIES/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Em 18/12/2026 a Anthropic avisou que o próximo Opus ia bloquear pesquisa de pré-treino, a primeira fase de construir um modelo de linguagem: dados, tokenizer, arquitetura, otimizador e escala, em qualquer tamanho de modelo. O Opus 5.6 saiu em 21/12 já com esse bloqueio. Quando ele dispara, o pedido vai para o Opus 5.5 e aparece um aviso na tela.</p><p>No dia 19/12, um grupo chamado The Shop publicou a MIT + NO CLAUDE (MITNC-1.0). O argumento deles: quem publica código não deveria ter que entregá-lo a um laboratório que limita a pesquisa do público e mantém os modelos internos sem esse limite.</p><p>O lado da Anthropic: ela diz que ideias que barateiam o treino se espalham rápido e não dá para recolher, e que isso pode ajudar a criar modelos perigosos sem proteção, acelerar a IA além do controle humano e reduzir a vantagem das democracias. Ela também diz que programar, fazer ajuste fino e aprendizado de máquina comum não são o alvo, e estima que o bloqueio pega menos de 0,1% das sessões.</p></div>
+<h2>O que a licença diz e o que conferir antes de usar</h2><ol><li><h3>1. O que ela permite</h3><p>Usar, copiar, mudar, publicar, distribuir e vender o código, de graça, para qualquer pessoa ou empresa que não seja a Anthropic.</p></li><li><h3>2. O que ela proíbe</h3><p>Qualquer uso pela Anthropic, pelas empresas do grupo e por quem age em nome dela. Os robôs, os treinos e os produtos da empresa também ficam de fora quando trabalham em benefício dela.</p></li><li><h3>3. Você pode usar o Claude nesse código?</h3><p>Pelo texto, sim. A cláusula 2(c) diz que nada ali impede outras pessoas de usar as ferramentas que escolherem para os próprios fins. Isso não dá à Anthropic nenhum direito sobre o código.</p></li><li><h3>4. Não é a MIT oficial</h3><p>É uma licença própria, criada a partir da MIT. Como exclui uma empresa, não cumpre a definição de código aberto da OSI. O próprio repositório chama de código disponível (source-available).</p></li><li><h3>5. Só use no que é seu</h3><p>Ela só vale para código em que você tem os direitos ou a permissão para mudar a licença. Não apague os avisos MIT, Apache ou GPL de projetos dos outros.</p></li><li><h3>6. Versão antiga continua com a licença antiga</h3><p>Trocar a licença vale daqui pra frente. Quem já baixou uma versão com outra licença continua com os direitos daquela versão.</p></li><li><h3>7. Ajuste o pacote</h3><p>No package.json, o repositório manda escrever assim:</p><div class="cmd"><code>&quot;license&quot;: &quot;SEE LICENSE IN LICENSE&quot;</code><button type="button">Copiar</button></div></li><li><h3>8. Confira quem usa o seu projeto</h3><p>Empresas e distribuições costumam aceitar só licenças aprovadas pela OSI. Trocar pode fazer o seu projeto sair da lista delas.</p></li><li><h3>9. Opções abertas pra testar</h3><p>Para programar: opencode, Qwen Code, OpenHands e Cline. Modelos que dá para baixar: Qwen3.8-27B (Apache 2.0), GLM-5.3-Flash e DeepSeek-V4.1-Flash (MIT). Para rodar modelos no seu computador: Ollama. Os links estão aqui embaixo.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anúncio da Anthropic, 18/12/2026 (em inglês)</a><a href="https://www.anthropic.com/news/claude-opus-5-6">Lançamento do Opus 5.6, 21/12/2026 (em inglês)</a><a href="https://github.com/the-shop/mitnc">Repositório oficial da MIT + NO CLAUDE</a><a href="https://github.com/the-shop/mitnc/blob/main/LICENSE">Texto completo da licença</a><a href="https://opensource.org/osd">Definição de código aberto da OSI</a><a href="https://github.com/anomalyco/opencode">opencode: agente de programação (licença MIT)</a><a href="https://github.com/QwenLM/qwen-code">Qwen Code: agente de programação (Apache 2.0)</a><a href="https://github.com/OpenHands/OpenHands">OpenHands: agente de programação (licença MIT)</a><a href="https://github.com/cline/cline">Cline: agente de programação (Apache 2.0)</a><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B: modelo para baixar (Apache 2.0)</a><a href="https://huggingface.co/zai-org/GLM-5.3-Flash">GLM-5.3-Flash: modelo para baixar (licença MIT)</a><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash: modelo para baixar (licença MIT)</a><a href="https://github.com/ollama/ollama">Ollama: roda modelos no seu computador (licença MIT)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Isto não é orientação jurídica. Se o seu projeto tem empresa ou dinheiro envolvido, fale com um advogado antes de trocar a licença.</li><li>Licenças e regras mudam. Tudo aqui foi conferido em 22/12/2026: confira o texto atual nos links oficiais.</li><li>Modelos abertos pedem placa de vídeo e memória. Veja os requisitos na página de cada um antes de baixar.</li><li>Este site não tem ligação com a Anthropic nem com a The Shop.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
