@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desenho animado escrito em código: o prompt e o passo a passo · @ihpavanello</title><meta name="description" content="Do personagem à animação no navegador, com um exemplo rodando na página e como transformar em vídeo.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<style>.cmd.longo{display:block;padding:16px}.cmd.longo code{display:block;white-space:pre-wrap;color:var(--t);font-size:14.5px}.cmd.longo button{margin-top:14px;width:100%}.demo{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border:1px solid var(--l);border-radius:18px;background:var(--c)}.nota{color:var(--s);font-size:15px;margin-top:12px}</style><a class="topo" href="../">← Todos os vídeos</a>
+<h1>Desenho animado escrito em código: o prompt e o passo a passo</h1>
+<p class="meta">Claude na prática · 23/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhT0MTcBV6F/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Você descreve a cena, e o Claude escreve o código que desenha. Cada forma é uma linha de texto: um círculo vira olho, um traço vira corpo, uma conta faz a perna andar. Por isso dá para mudar uma cor ou uma velocidade sem refazer o resto.</p><p>O Claude não gera ilustração do jeito que os geradores de imagem fazem, segundo a ajuda oficial. O que ele faz é montar visual com código, em HTML e SVG.</p><p>No plano grátis dá para criar artefatos e arquivos, com limite de uso. Na tabela oficial de planos, o grátis tem os modelos Sonnet e Haiku; o Opus fica nos pagos.</p><p>O tamanduá do vídeo foi feito assim, com código escrito pelo Claude e muitos ajustes. As linhas que aparecem na tela são trechos do código que desenha a cena.</p><p>Espere ajustar. Um desenho simples sai rápido; personagem com várias partes pede algumas rodadas de olhar e corrigir.</p></div>
+<h2>Da ideia ao vídeo</h2><ol><li><h3>1. Ligue a criação de arquivos</h3><p>No Claude, abra Configurações, Capacidades, e ative a execução de código e criação de arquivos. A ajuda oficial diz que existe em todos os planos, inclusive no grátis.</p></li><li><h3>2. Defina o personagem em uma frase</h3><p>Escolha 2 ou 3 traços que dê para reconhecer só pela sombra: rabo enorme, casco, guarda-chuva. Crie o seu; não peça personagem de marca ou de desenho conhecido.</p></li><li><h3>3. Se for história real, confira antes</h3><p>Peça a fonte de cada fato, abra os links e corte o que não der para confirmar. Só depois transforme em cena.</p></li><li><h3>4. Cole o prompt mestre</h3><p>Troque o que está entre colchetes. Ele pede um plano primeiro, e você aprova antes de o código existir.</p><div class="cmd longo"><code>Quero um desenho animado feito só com código, sem gerador de imagem.
+
+PERSONAGEM: [quem é, com 2 ou 3 traços que marquem a silhueta]
+LUGAR: [onde está, em uma frase]
+AÇÃO: [o que ele faz do começo ao fim, em uma frase]
+CLIMA: [ex.: alegre, calmo, engraçado]
+
+Etapa 1. Antes de escrever código, me mostre um plano curto: as formas simples que montam o personagem, 5 cores com o código de cada uma, a lista do que se mexe e em quantos segundos o ciclo se repete. Pare e espere o meu ok.
+
+Etapa 2. Depois do ok, crie um único arquivo HTML com um SVG na vertical (viewBox 0 0 1080 1920), sem biblioteca, sem imagem e sem fonte de fora. Regras:
+- Cada parte que se mexe fica em um grupo com nome claro (corpo, cabeca, olho, perna1).
+- Cada grupo gira na junta certa, e não no canto da tela.
+- O ciclo termina exatamente como começou, sem pulo.
+- Enquanto os pés tocam o chão, eles acompanham o chão, sem patinar.
+- Fundo em pelo menos 3 camadas, a de trás mais lenta que a da frente.
+- No topo do arquivo, deixe as cores e as durações em variáveis com nome em português.
+- Se a pessoa pediu menos movimento no aparelho, a animação fica parada.
+
+Etapa 3. Confira e me conte: alguma parte ficou solta, cortada ou na frente do que não devia? O ciclo pula? O que você não conseguiu verificar? Corrija o que achar antes de entregar.
+
+Quando eu pedir um ajuste, mude só aquela parte e mantenha o resto igual.</code><button type="button">Copiar</button></div></li><li><h3>5. Olhe parado e depois em movimento</h3><p>Abra o resultado e procure três coisas: parte solta, parte cortada e pulo quando o ciclo recomeça.</p></li><li><h3>6. Peça um ajuste por vez</h3><p>Diga onde está e como deveria ficar. Pedido curto muda menos coisa sem querer.</p><div class="cmd"><code>O olho está baixo demais. Suba até o meio da cabeça e não mude mais nada.</code><button type="button">Copiar</button></div></li><li><h3>7. Transforme em vídeo</h3><p>O caminho que serve para qualquer plano: baixe o HTML, abra no navegador em tela cheia e grave a tela com o gravador do próprio aparelho. Depois corte o começo e o fim no seu editor. O Claude Motion exporta MP4 direto, mas hoje está só nos planos Team e Enterprise. Quem usa o Claude Code, nos planos pagos, pode pedir um programa que salva quadro por quadro e junta em MP4 no computador; foi assim que fizemos o do Reel.</p></li><li><h3>8. Coloque som e publique</h3><p>Grave a sua voz ou use som com licença. Se a plataforma pedir, marque que o conteúdo foi feito com IA.</p></li></ol>
+<h2>Exemplo feito com este prompt</h2><iframe class="demo" src="exemplo.html" title="Exemplo feito com este prompt" loading="lazy"></iframe><p class="nota">Jabuti andando na chuva: um arquivo só, em SVG, sem imagem e sem biblioteca. Teste em 23/12/2026: o próprio Claude, no Claude Code, seguiu o prompt acima, sem a pausa de aprovação da etapa 1. A primeira versão saiu com dois defeitos, um traço do guarda-chuva incompleto e a chuva pulando no fim do ciclo. Depois da correção, abriu sem erro em tela de computador e em tela de celular simulada. Não testamos na conta grátis. No topo do código, mude a cor do casco ou a duração do passo e veja o que acontece. <a href="exemplo.html">Abrir em tela cheia</a></p><h2>Links oficiais</h2><div class="links"><a href="https://support.claude.com/en/articles/9002504-can-claude-produce-images">O Claude produz imagens? (ajuda oficial, em inglês)</a><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Criar e editar arquivos com o Claude</a><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">O que são artefatos</a><a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion">Claude Motion: planos e exportação em MP4</a><a href="https://claude.com/pricing">Planos e modelos do Claude</a><a href="https://developer.mozilla.org/pt-BR/docs/Web/SVG">Guia de SVG da MDN</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Erro comum: a perna gira solta do corpo. Peça para o grupo girar na junta, e diga qual é a junta.</li><li>Erro comum: o pé patina. Peça para o pé andar na mesma velocidade do chão enquanto encosta nele.</li><li>Erro comum: a animação pula no recomeço. Peça para o último quadro ser igual ao primeiro.</li><li>Erro comum: um ajuste estraga outra parte. Volte para a versão anterior e peça de novo, citando o nome do grupo.</li><li>História real precisa de fonte. O Claude também erra: confira nome, data e número antes de publicar.</li><li>Marque conteúdo de IA quando a plataforma pedir, e não copie personagem dos outros.</li><li>Planos, modelos e recursos mudam. Conferido nas páginas oficiais em 23/12/2026. Página independente, sem ligação com a Anthropic.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
