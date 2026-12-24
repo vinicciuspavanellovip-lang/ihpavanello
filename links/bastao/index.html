@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O bastão: o arquivo que passa a conversa adiante · @ihpavanello</title><meta name="description" content="O pedido pronto, um exemplo preenchido e o passo a passo para limpar a conversa sem perder o caminho.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<style>.cmd.longo{display:block;padding:16px}.cmd.longo code{display:block;white-space:pre-wrap;color:var(--t);font-size:14.5px}.cmd.longo button{margin-top:14px;width:100%}.demo{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border:1px solid var(--l);border-radius:18px;background:var(--c)}.nota{color:var(--s);font-size:15px;margin-top:12px}</style><a class="topo" href="../">← Todos os vídeos</a>
+<h1>O bastão: o arquivo que passa a conversa adiante</h1>
+<p class="meta">Claude na prática · 23/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhT_sMAhBbW/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Claude Code é o Claude que trabalha dentro de uma pasta do seu computador: lê, cria e muda arquivos. Tudo o que vocês falam vai junto a cada pedido, e a conversa vai ficando pesada.</p><p>Quando ela chega perto do limite, o programa resume sozinho e continua. Isso ajuda. Só que o resumo escolhe o que fica: a documentação diz que ele guarda seus pedidos e os trechos de código principais, e que instruções detalhadas do começo podem se perder.</p><p>O bastão é um arquivo de texto que você pede antes de limpar. Nele fica o que importa, escrito, e você lê e corrige antes de seguir.</p><p>HANDOFF.md é só um nome combinado, não é um recurso do programa. Pode chamar de BASTAO.md ou do que quiser.</p></div>
+<h2>Pedir, conferir, limpar, retomar</h2><ol><li><h3>1. Veja se a conversa está cheia</h3><p>No Claude Code, este comando mostra quanto do espaço já foi usado. Não existe um número oficial para a hora certa. Nossa sugestão: peça o bastão ao terminar uma etapa ou antes de trocar de assunto, sem esperar encher.</p><div class="cmd"><code>/context</code><button type="button">Copiar</button></div></li><li><h3>2. Peça o arquivo</h3><p>Copie o pedido inteiro e mande na conversa que você vai encerrar.</p><div class="cmd longo"><code>Vou limpar esta conversa e continuar em outra. Escreva um arquivo chamado HANDOFF.md na pasta do projeto, para alguém que não leu nada do que falamos.
+
+Use estes títulos, com frases curtas:
+1. Objetivo: o que estamos fazendo e para quem.
+2. Onde parou: o que está pronto e o que está pela metade, com o caminho de cada arquivo.
+3. Decisões: o que escolhemos e o motivo de cada escolha.
+4. O que deu errado: o que tentamos, o que aconteceu e o que não repetir.
+5. Não conferido: o que ninguém testou ou que você está supondo.
+6. Próximo passo: uma única ação, com o arquivo e o resultado esperado.
+
+Regras:
+- Abra os arquivos antes de dizer que algo está pronto. Se não abriu, coloque em &quot;Não conferido&quot;.
+- Não invente para preencher. Se um item não tem nada, escreva &quot;nada até aqui&quot;.
+- Não copie senha, chave, código de acesso nem dado pessoal. Diga só onde a informação fica guardada.
+- Uma página no máximo.
+
+No fim, mostre o arquivo na tela e me pergunte o que faltou. Não comece o próximo passo.</code><button type="button">Copiar</button></div></li><li><h3>3. Confira antes de limpar</h3><p>Abra o arquivo e leia. Falta algum motivo? Alguma coisa que deu errado ficou de fora? Peça o ajuste agora, enquanto a conversa ainda sabe de tudo.</p></li><li><h3>4. Limpe</h3><p>Começa uma conversa nova e vazia na mesma pasta. A antiga não é apagada: fica guardada, e você volta a ela com /resume. Por padrão, o histórico fica por 30 dias no computador.</p><div class="cmd"><code>/clear</code><button type="button">Copiar</button></div></li><li><h3>5. Retome</h3><p>Esta é a primeira frase da conversa nova. Ela pede uma resposta antes da ação, para você ver se o caminho foi entendido.</p><div class="cmd"><code>Leia o HANDOFF.md. Me diga em 3 linhas onde paramos, o que não repetir e qual é o próximo passo. Espere o meu ok para começar.</code><button type="button">Copiar</button></div></li><li><h3>6. Quando usar /compact</h3><p>Se você vai continuar na mesma tarefa e só precisa de espaço, use o /compact. Ele resume a conversa e segue nela, e você pode dizer o que guardar. Prefira o bastão quando for parar, mudar de etapa ou passar o trabalho para outra pessoa.</p><div class="cmd"><code>/compact guarde as decisões, o que deu errado e o próximo passo</code><button type="button">Copiar</button></div></li><li><h3>7. No aplicativo comum do Claude</h3><p>Não usa Claude Code? O mesmo jeito serve. Mande a frase abaixo, copie a resposta, abra uma conversa nova e cole no começo. Se o trabalho está em um projeto, salve o texto nos arquivos do projeto.</p><div class="cmd"><code>Vou continuar em outra conversa. Resuma aqui, em até uma página: objetivo, onde paramos, o que decidimos e por quê, o que deu errado, o que ninguém conferiu e o próximo passo. Não invente e não inclua senhas.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Exemplo preenchido</h2><div class="cmd longo"><code># HANDOFF: convite da festa da Nina
+
+1. Objetivo
+Convite da festa de 7 anos da Nina, para a família abrir no celular.
+
+2. Onde parou
+- Pronto: convite.html tem título, dia, horário, lugar e pedido de confirmação.
+- Pela metade: a foto. No convite.html só existe um comentário marcando onde ela entra.
+
+3. Decisões
+- Página única em HTML: a família abre no celular e não quer instalar nada.
+- Fundo amarelo: o rosa deixou o texto ilegível. Ainda não está no arquivo.
+- Usar foto-pequena.jpg no lugar da foto original.
+
+4. O que deu errado
+- A foto-original.jpg, de 9 MB, travou a página no celular. Não usar de novo.
+
+5. Não conferido
+- A foto-pequena.jpg não existe na pasta. Falta criar.
+- Ninguém abriu o convite no celular depois de tirar a foto grande.
+- A senha do Wi-Fi do salão não foi copiada para cá. Está na conversa antiga.
+
+6. Próximo passo
+Criar a foto-pequena.jpg e colocar no convite.html, no lugar do comentário. Resultado esperado: o convite abre no celular com a foto, sem travar.</code><button type="button">Copiar</button></div><p class="nota">Projeto inventado. Teste em 23/12/2026: o próprio Claude, no Claude Code, seguiu o pedido acima em uma pasta de teste com um convite de mentira. Colocamos uma senha falsa na história, e ela ficou fora do arquivo. O pedido de abrir os arquivos também funcionou: a foto que não existia foi parar em &quot;Não conferido&quot;. Não testamos a retomada em uma segunda conversa nem a versão do aplicativo comum, por isso a frase de retomar pede confirmação antes de agir.</p><h2>Links oficiais</h2><div class="links"><a href="https://code.claude.com/docs/en/commands">Comandos do Claude Code: /context, /compact, /clear e /resume (em inglês)</a><a href="https://code.claude.com/docs/en/how-claude-code-works">O que acontece quando a conversa enche</a><a href="https://code.claude.com/docs/en/sessions">Sessões: limpar, guardar e voltar</a><a href="https://code.claude.com/docs/en/model-config">Quando o resumo automático entra, por modelo</a><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Limites de uso e de tamanho no aplicativo do Claude</a><a href="https://support.claude.com/en/articles/9517075-what-are-projects">O que são projetos no Claude</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não coloque senha, chave nem código de acesso no arquivo. Ele é texto comum: quem abrir a pasta consegue ler.</li><li>Se a pasta vai para a internet, como no GitHub, deixe o HANDOFF.md de fora ou confira linha por linha.</li><li>Leia o arquivo antes de limpar. O Claude pode esquecer ou entender errado.</li><li>O ponto em que o resumo automático entra muda conforme o modelo e a configuração.</li><li>Regra que vale para sempre no projeto não é bastão: vai no arquivo CLAUDE.md.</li><li>No aplicativo comum, o resumo automático de conversas longas depende da execução de código estar ligada, segundo a ajuda oficial.</li><li>Conferido na documentação oficial em 23/12/2026. Página independente, sem ligação com a Anthropic.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
