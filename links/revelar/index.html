@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revelar: a IA de imagem que funciona sem internet · @ihpavanello</title><meta name="description" content="O Qwen Image 2.1 no seu computador: links oficiais, qual placa aguenta e o passo a passo pelo ComfyUI.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Revelar: a IA de imagem que funciona sem internet</h1>
+<p class="meta">IA no seu computador · 25/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhYYyfqgugo/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Qwen Image 2.1 é um modelo da Alibaba que cria imagem a partir de texto e também edita foto. Os arquivos ficam no seu computador.</p><p>Para usar sem escrever código, existe o ComfyUI, um programa aberto com tela pronta. A documentação dele diz que o programa principal roda totalmente sem internet. Você só precisa dela para instalar e baixar os arquivos.</p><p>A licença do modelo é de pesquisa e avaliação. Usar em trabalho pago ou para vender exige uma licença separada da empresa.</p><p>Qual computador aguenta (estimativa da Unsloth, que publica versões reduzidas, não é mínimo testado): placa NVIDIA de 24 GB ou mais, versão FP8. Placa de 12 a 16 GB, versão Q4_K_M. Placa de 6 a 8 GB, versão Q3_K_XL ou menor. Mac com 16 GB ou mais, versão Q4_K_M. Sem placa, com 16 GB de memória, a Q4_K_M roda devagar.</p></div>
+<h2>Do zero à primeira imagem</h2><ol><li><h3>1. Confira o espaço</h3><p>Os três arquivos básicos da versão compacta para ComfyUI somam uns 17 GB. O programa pede mais 4,85 GB livres. O modelo pronto do ComfyUI também lista um melhorador de texto opcional, de uns 9,5 GB.</p></li><li><h3>2. Instale o Comfy Desktop</h3><p>Baixe em comfy.org/download. Serve para Windows 10 ou mais novo, Mac com chip Apple (macOS 13 ou mais novo) e Linux.</p></li><li><h3>3. Abra o modelo pronto</h3><p>Dentro do ComfyUI, abra a biblioteca de modelos (Template Library) e procure por:</p><div class="cmd"><code>Qwen-Image-2.1</code><button type="button">Copiar</button></div></li><li><h3>4. Baixe os arquivos</h3><p>Escolha o modelo de texto para imagem. Os arquivos ficam na página da Comfy-Org, no link abaixo, cada um na pasta indicada lá.</p><div class="cmd"><code>diffusion_models/qwen_image_2.1_int8_convrot.safetensors
+text_encoders/qwen3vl_8b_int8_convrot.safetensors
+vae/qwen_image_2.1_vae_bf16.safetensors</code><button type="button">Copiar</button></div></li><li><h3>5. Faça o primeiro pedido</h3><p>Cole no campo de texto e mande rodar.</p><div class="cmd"><code>Um tucano de boné azul pousado num galho, fundo de folhas verdes, luz suave de manhã, foto nítida.</code><button type="button">Copiar</button></div></li><li><h3>6. Edite só um pedaço</h3><p>Abra o modelo de edição (Image Edit), coloque a foto e diga o que muda e o que fica.</p><div class="cmd"><code>Troque só o boné por um chapéu de palha. Mantenha o tucano, o galho e o fundo iguais.</code><button type="button">Copiar</button></div></li><li><h3>7. Seu PC é fraco?</h3><p>Use uma versão GGUF menor, da Unsloth, e diminua o tamanho da imagem. Ela roda no aplicativo da própria Unsloth, com guia no link abaixo. Se ainda travar, teste na página de demonstração oficial. Essa precisa de internet.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen Image 2.1 (página oficial)</a><a href="https://huggingface.co/Comfy-Org/Qwen-Image-2.1">Arquivos para o ComfyUI</a><a href="https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1">Guia do ComfyUI para este modelo</a><a href="https://comfy.org/download">Baixar o Comfy Desktop</a><a href="https://unsloth.ai/docs/models/qwen-image-2.1">Guia da Unsloth para PC mais fraco</a><a href="https://huggingface.co/spaces/Qwen/Qwen-Image-2.1">Demonstração oficial no navegador</a><a href="https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE">Texto da licença</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não instalamos nem testamos o modelo para este vídeo. O tucano é uma ilustração nossa em 3D, não é resultado do Qwen.</li><li>Licença só para pesquisa e avaliação. Para uso comercial, fale com a empresa pelo contato que está no texto da licença.</li><li>O ComfyUI tem funções pagas opcionais que usam a internet. O caminho acima não precisa delas.</li><li>Na foto de outra pessoa, peça permissão antes de editar.</li><li>Conferido em 25/12/2026. Tamanhos e versões podem mudar.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
