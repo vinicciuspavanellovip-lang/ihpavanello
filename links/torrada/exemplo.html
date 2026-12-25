@@ -1,0 +1,63 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torradeira em código</title>
+<style>html,body{margin:0;height:100%;background:#B9BEC5;overflow:hidden;font-family:system-ui,sans-serif}canvas{display:block;touch-action:pan-y}#b{position:absolute;left:8px;right:8px;bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#b button{border:0;border-radius:99px;padding:11px 16px;font:600 15px system-ui;background:#131D2B;color:#fff;cursor:pointer}#b button[aria-pressed=true]{background:#C4291A}#m{position:absolute;inset:0;display:grid;place-items:center;color:#2b3440;text-align:center;padding:20px}</style>
+<div id="m">Montando a torradeira em código...</div><div id="b"><button id="forma" aria-pressed="false">Forma</button><button id="mat" aria-pressed="false">Material</button><button id="luz" aria-pressed="false">Luz</button><button id="pula">Pular</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// Torradeira escrita em código. faz(THREE) devolve o grupo e os controles. Cada peça guarda o material rico (r) e o de argila (c).
+function faz(THREE) {
+  const PI = Math.PI, G = new THREE.Group(), O = { G, pecas: [] }, S = (color, roughness, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...o });
+  const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const argila = S('#C9CDD2', .85), escura = S('#8D939B', .9);
+  const M = { red: new THREE.MeshPhysicalMaterial({ color: '#D8301C', roughness: .22, clearcoat: 1, clearcoatRoughness: .06 }), chrome: S('#F1F3F5', .1, 1), chrome2: S('#DDE1E4', .24, 1), preto: S('#17171A', .32), miolo: S('#120D0B', .9) };
+  const pe = (g, m, x = 0, y = 0, z = 0, pai = G, c = argila) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; o.userData = { r: m, c }; O.pecas.push(o); pai.add(o); return o; };
+  const forma = (w, h, rt, rb) => { const s = new THREE.Shape(), a = w / 2; s.moveTo(-a + rb, 0); s.lineTo(a - rb, 0); s.absarc(a - rb, rb, rb, -PI / 2, 0); s.lineTo(a, h - rt); s.absarc(a - rt, h - rt, rt, 0, PI / 2); s.lineTo(-a + rt, h); s.absarc(-a + rt, h - rt, rt, PI / 2, PI); s.lineTo(-a, rb); s.absarc(-a + rb, rb, rb, PI, PI * 1.5); return s; };
+  const ext = (s, d, b, seg = 6) => { const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: seg, curveSegments: 40 }); g.translate(0, 0, -d / 2 + b); return g; };
+  // corpo: esmalte vermelho com cinta cromada
+  pe(ext(forma(4.4, 2.5, .92, .3), 2.1, .3, 10), M.red, 0, .3, 0);
+  pe(ext(forma(4.56, .34, .12, .12), 2.24, .08), M.chrome, 0, .22, 0); pe(ext(forma(4.3, .16, .06, .06), 1.96, .04), M.preto, 0, .1, 0, G, escura);
+  for (const x of [-1.7, 1.7]) for (const z of [-.72, .72]) pe(new THREE.CylinderGeometry(.17, .13, .2, 28), M.preto, x, .1, z, G, escura);
+  // frente: placa cromada com caneluras
+  const pg = ext(forma(2.7, 1.42, .5, .18), .1, .04), pp = pg.attributes.position, pn = pg.attributes.normal, v3 = new THREE.Vector3(); for (let i = 0; i < pp.count; i++) if (pn.getZ(i) > .9) { v3.set(pp.getX(i) * .42, (pp.getY(i) - .7) * .95, 1).normalize(); pn.setXYZ(i, v3.x, v3.y, v3.z); }   // normal abaulada: o metal reflete em degradê
+  pe(pg, M.chrome, -.35, .86, 1.045);
+  for (let i = 0; i < 6; i++) { const h = .98 - Math.abs(i - 2.5) * .1; pe(new THREE.CapsuleGeometry(.05, h, 6, 16), M.red, -.35 + (i - 2.5) * .3, 1.56, 1.1); }
+  // botão de tostar
+  O.dial = new THREE.Group(); O.dial.position.set(1.52, 1.12, 1.05); G.add(O.dial);
+  const d0 = pe(new THREE.CylinderGeometry(.36, .36, .07, 48), M.chrome2, 0, 0, .03, O.dial); d0.rotation.x = PI / 2; const d1 = pe(new THREE.CylinderGeometry(.24, .27, .2, 48), M.preto, 0, 0, .15, O.dial, escura); d1.rotation.x = PI / 2; pe(new THREE.BoxGeometry(.04, .19, .02), S('#FFF4E2', .5), 0, .11, .26, O.dial);
+  for (let i = 0; i < 7; i++) { const a = PI * 1.25 - i * PI * .25; pe(new THREE.SphereGeometry(.022, 10, 8), S('#FFF4E2', .5), 1.52 + Math.cos(a) * .47, 1.12 + Math.sin(a) * .47, 1.052); }
+  // topo: moldura cromada e fendas
+  pe(ext(forma(2.72, 1.56, .16, .16), .1, .04), M.chrome, 0, 2.79, .78).rotation.x = -PI / 2;
+  const br = cv(256, 64, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2A0C04'); g.addColorStop(.5, '#B33A08'); g.addColorStop(1, '#2A0C04'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#FFB054'; for (let i = 0; i < 9; i++) x.fillRect(8 + i * 28, h * .36, 20, h * .28); });
+  O.brasa = new THREE.MeshStandardMaterial({ color: '#0E0A09', roughness: .9, emissive: '#FFFFFF', emissiveMap: br, emissiveIntensity: 0 });
+  for (const z of [-.36, .36]) { const f = pe(new THREE.PlaneGeometry(2.3, .4), O.brasa, 0, 2.856, z, G, S('#3A3D42', .95)); f.rotation.x = -PI / 2; f.castShadow = false; }
+  // alavanca na lateral direita
+  pe(new THREE.BoxGeometry(.03, 1.2, .16), M.miolo, 2.2, 1.55, 0, G, S('#3A3D42', .95)); O.alav = new THREE.Group(); G.add(O.alav);
+  const al = pe(new THREE.CapsuleGeometry(.13, .5, 8, 20), M.preto, 2.52, 0, 0, O.alav, escura); al.rotation.x = PI / 2; const ha = pe(new THREE.CylinderGeometry(.05, .05, .36, 14), M.chrome2, 2.33, 0, 0, O.alav); ha.rotation.z = PI / 2;
+  // fio
+  const cu = new THREE.CatmullRomCurve3([[-1.9, .5, -.9], [-2.5, .35, -1.4], [-3.1, .06, -1.5], [-4.2, .06, -1.1], [-5.6, .06, -1.8], [-8, .06, -1.4]].map(p => new THREE.Vector3(...p))); pe(new THREE.TubeGeometry(cu, 90, .06, 10), M.preto, 0, 0, 0, G, escura);
+  // pão
+  const pao = (w, h) => { const s = new THREE.Shape(), a = w / 2; s.moveTo(-a * .86 + .1, 0); s.lineTo(a * .86 - .1, 0); s.quadraticCurveTo(a * .88, 0, a * .88, .12); s.lineTo(a * .88, h * .58); s.bezierCurveTo(a * 1.12, h * .66, a * 1.1, h * .98, a * .62, h); s.lineTo(-a * .62, h); s.bezierCurveTo(-a * 1.1, h * .98, -a * 1.12, h * .66, -a * .88, h * .58); s.lineTo(-a * .88, .12); s.quadraticCurveTo(-a * .88, 0, -a * .86 + .1, 0); return s; };
+  const face = (qual, letra) => cv(768, 768, (x, W, H) => { const [a, b, c] = qual ? ['#3A2519', '#1C120D', '#0D0908'] : ['#F2CD8A', '#D99A48', '#A9682A']; const g = x.createRadialGradient(W / 2, H * .5, 60, W / 2, H * .5, W * .56); g.addColorStop(0, a); g.addColorStop(.66, b); g.addColorStop(1, c); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 2600; i++) { const X = R() * W, Y = R() * H, k = 1 + R() * R() * 9; x.globalAlpha = .06 + R() * .2; x.fillStyle = R() < .5 ? (qual ? '#000' : '#8A5220') : (qual ? '#5A3B29' : '#FFE9BC'); x.beginPath(); x.ellipse(X, Y, k * 1.3, k * .8, R() * 3, 0, 7); x.fill(); } x.globalAlpha = 1;
+    if (letra) { x.textAlign = 'center'; x.fillStyle = '#4A220C'; x.shadowColor = 'rgba(94,44,12,.8)'; x.shadowBlur = 12; let f = 230; do { f -= 4; x.font = `800 ${f}px Geist, Arial Black, sans-serif`; } while (x.measureText(letra).width > W * .74); x.fillText(letra, W / 2, H * .4); } });
+  O.fatia = (z, letra) => { const w = 2.12, h = 2.02, g = new THREE.Group(), sh = pao(w, h), pf = new THREE.ShapeGeometry(sh, 24), uv = pf.attributes.uv, p = pf.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h);
+    const T = { ouro: face(0, ''), preto: face(1, ''), nome: face(0, letra) }, mf = S('#FFFFFF', .85, 0, { map: T.ouro }), mc = S('#9A5A22', .8); const geo = ext(sh, .28, .05, 4);
+    const cor = pe(geo, mc, 0, 0, 0, g), f1 = pe(pf, mf, 0, 0, .146, g), f2 = pe(pf, mf, 0, 0, -.146, g); f1.scale.set(.93, .93, 1); f1.position.y = .07; f2.scale.set(-.93, .93, 1); f2.position.y = .07; mf.side = THREE.DoubleSide; f1.castShadow = f2.castShadow = false;
+    g.position.set(0, .7, z); G.add(g); return { g, cara: k => { mf.map = T[k]; mc.color.set(k === 'preto' ? '#130C08' : '#9A5A22'); } }; };
+  O.veste = k => O.pecas.forEach(o => o.material = o.userData[k]);
+  // versão de uma linha só
+  const g0 = O.crua = new THREE.Group(), cz = S('#878F99', .9), ce = S('#555B64', .9), b = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g0.add(o); }; b(4.4, 2.6, 2.1, cz, 0, 1.4, 0); b(2.3, .04, .36, ce, 0, 2.71, -.36); b(2.3, .04, .36, ce, 0, 2.71, .36); b(.4, .26, .5, ce, 2.4, 1.9, 0);
+  return O;
+}
+
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .8; document.body.prepend(r.domElement);
+const cena = new THREE.Scene(); cena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; const cam = new THREE.PerspectiveCamera(30, 1, 1, 90), ct = new OrbitControls(cam, r.domElement); ct.target.set(0, 1.9, 0); ct.enablePan = ct.enableZoom = false; ct.enableDamping = true; ct.minPolarAngle = .9; ct.maxPolarAngle = 1.5; ct.minAzimuthAngle = -1.1; ct.maxAzimuthAngle = 1.1; ct.autoRotate = false;
+const h1 = new THREE.HemisphereLight('#fff', '#B9BEC6', 1.2), sol = new THREE.DirectionalLight('#FFD9A6', 0); sol.position.set(-9.5, 7.4, 6.4); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -8, far: 34 }); sol.shadow.normalBias = .03; const pt = new THREE.PointLight('#FF6A1E', 0, 6, 1.6); pt.position.set(0, 3.3, 0); cena.add(h1, sol, pt);
+const O = faz(THREE); cena.add(O.G, O.crua); const paes = [O.fatia(-.36, 'OI!'), O.fatia(.36, 'OI!')]; paes.forEach(p => p.cara('nome'));
+const mw = new THREE.MeshStandardMaterial({ color: '#B9BEC5', roughness: .9 }), mc = new THREE.MeshStandardMaterial({ color: '#A9AFB7', roughness: .9 }), w = new THREE.Mesh(new THREE.PlaneGeometry(60, 34), mw), c = new THREE.Mesh(new THREE.PlaneGeometry(60, 34), mc); w.position.set(0, 12, -5); c.position.set(0, 0, 10); c.rotation.x = -Math.PI / 2; w.receiveShadow = c.receiveShadow = true; cena.add(w, c);
+const E = { forma: 0, mat: 0, luz: 0 }; let salto = -9;
+const aplica = () => { O.crua.visible = !E.forma; O.G.visible = !!E.forma; O.veste(E.mat ? 'r' : 'c'); mw.color.set(E.mat ? '#5FA3CB' : '#B9BEC5'); mw.roughness = E.mat ? .4 : .9; mc.color.set(E.mat ? '#F2E6D6' : '#A9AFB7'); sol.intensity = E.luz ? 5 : 0; h1.intensity = E.luz ? .3 : 1.2; cena.environmentIntensity = E.luz ? .45 : .7; for (const k in E) document.getElementById(k).setAttribute('aria-pressed', !!E[k]); };
+document.getElementById('forma').onclick = () => { E.forma ^= 1; if (!E.forma) E.mat = 0; aplica(); }; document.getElementById('mat').onclick = () => { E.mat ^= 1; if (E.mat) E.forma = 1; aplica(); }; document.getElementById('luz').onclick = () => { E.luz ^= 1; aplica(); }; document.getElementById('pula').onclick = () => { if (!E.forma) { E.forma = 1; aplica(); } salto = performance.now() / 1000; };
+const tam = () => { const W = innerWidth, H = innerHeight, a = W / H; r.setSize(W, H); cam.aspect = a; const d = Math.max(13, 6.4 / (2 * Math.tan(Math.PI / 12) * a)); cam.position.set(Math.sin(.42) * d, 1.9 + d * .17, Math.cos(.42) * d); cam.updateProjectionMatrix(); ct.update(); }; addEventListener('resize', tam); tam(); aplica(); document.getElementById('m').remove();
+r.setAnimationLoop(ms => { const u = ms / 1000 - salto, g = 22, R = 1.6, h = 1.1, v = Math.sqrt(2 * g * (R + h)), tq = (v + Math.sqrt(2 * g * h)) / g, y = u > 5 ? 0 : u < tq ? v * u - g * u * u / 2 : R * (1 - Math.max(0, Math.min(1, (u - 3.6) / .4))); paes.forEach(p => { p.g.position.y = .11 + y; p.g.rotation.y = u < tq ? Math.min(1, u / tq) * Math.PI * 2 : 0; }); const em = y > .1; O.alav.position.y = em ? 2.02 : 1.08; O.brasa.emissiveIntensity = em || !E.mat ? .2 : 2.6; pt.intensity = E.mat && !em ? 7 : 0; ct.update(); r.render(cena, cam); });
+</script>
