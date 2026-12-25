@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crachá: 284 cargos prontos para o Claude · @ihpavanello</title><meta name="description" content="O projeto aberto com 284 agentes em arquivo de texto, os 7 que eu escolheria para um projeto pequeno, como instalar um só e o primeiro pedido pronto.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Crachá: 284 cargos prontos para o Claude</h1>
+<p class="meta">IA e código aberto · 25/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhYX-jLher8/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Agency Agents é um projeto aberto no GitHub, com licença MIT, que reúne 284 agentes de IA. Em 25/12/2026 ele tinha mais de 177 mil estrelas.</p><p>Um agente ali não é uma pessoa nem um programa: é um arquivo de texto, com final .md. Nele está escrito quem o Claude deve ser, como deve trabalhar e o que não deve aceitar. O Claude lê e segue. Por trás é a mesma IA, com outra instrução.</p><p>Funciona no Claude Code e também em outras ferramentas, como Cursor, Codex e Gemini CLI. No Claude Code, os arquivos ficam na pasta .claude/agents.</p><p>Cada agente que trabalha faz os próprios pedidos à IA, e isso conta no limite do seu plano. Por isso, comece com um.</p></div>
+<h2>Os 7 que eu escolheria e como instalar um só</h2><ol><li><h3>1. Os 7 para um projeto pequeno</h3><p>Sprint Prioritizer: decide o que fazer primeiro. UI Designer: cuida da aparência. Frontend Developer: monta a tela. Minimal Change Engineer: muda só o que você pediu. Code Reviewer: procura erro no código. Reality Checker: só aprova com prova. Content Creator: escreve a divulgação. É uma escolha nossa, pela descrição de cada arquivo.</p></li><li><h3>2. Comece com um: o Reality Checker</h3><p>É o revisor chato. Ele parte do princípio de que ainda falta trabalho e pede prova, como print da tela. Abra o arquivo nos links abaixo e leia antes de instalar.</p></li><li><h3>3. Instale no Mac ou no Linux</h3><p>Baixa só esse arquivo para a pasta de agentes do Claude Code.</p><div class="cmd"><code>mkdir -p ~/.claude/agents
+curl -fsSL https://raw.githubusercontent.com/msitarzewski/agency-agents/main/testing/testing-reality-checker.md -o ~/.claude/agents/testing-reality-checker.md</code><button type="button">Copiar</button></div></li><li><h3>4. Instale no Windows</h3><p>No PowerShell. Faz a mesma coisa.</p><div class="cmd"><code>New-Item -ItemType Directory -Force &quot;$HOME\.claude\agents&quot;
+Invoke-WebRequest https://raw.githubusercontent.com/msitarzewski/agency-agents/main/testing/testing-reality-checker.md -OutFile &quot;$HOME\.claude\agents\testing-reality-checker.md&quot;</code><button type="button">Copiar</button></div></li><li><h3>5. Feche e abra o Claude Code</h3><p>Assim ele encontra o agente novo. Depois, vá para a pasta do seu projeto.</p></li><li><h3>6. Primeiro pedido pronto</h3><p>Cole no Claude Code. Ele só confere, não altera nada.</p><div class="cmd"><code>Use o agente Reality Checker para conferir este projeto. Não altere nenhum arquivo. Responda em português: o que já funciona, com a prova de cada item, o que ainda falta e qual é o primeiro conserto que eu devo fazer. Se não conseguir provar alguma coisa, diga que não conseguiu.</code><button type="button">Copiar</button></div></li><li><h3>7. Quando quiser mais um</h3><p>Troque o endereço pelo do próximo arquivo, um por vez. Se preferir clicar, o projeto também tem um aplicativo para Mac, Windows e Linux, que instala os agentes sem usar o terminal.</p></li><li><h3>8. Para tirar um agente</h3><p>Apague o arquivo dele da pasta .claude/agents.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/msitarzewski/agency-agents">Agency Agents no GitHub</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/testing/testing-reality-checker.md">Reality Checker</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/product/product-sprint-prioritizer.md">Sprint Prioritizer</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/design/design-ui-designer.md">UI Designer</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-frontend-developer.md">Frontend Developer</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-minimal-change-engineer.md">Minimal Change Engineer</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-code-reviewer.md">Code Reviewer</a><a href="https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-content-creator.md">Content Creator</a><a href="https://agencyagents.app">Aplicativo do projeto</a><a href="https://code.claude.com/docs/en/sub-agents">Agentes no Claude Code</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Nós não instalamos nem testamos esses agentes. Lemos o projeto e a documentação em 25/12/2026, e o pedido em português é nosso.</li><li>Leia o arquivo antes de instalar. Ele é uma ordem para a sua IA, e foi escrito por outras pessoas.</li><li>Quanto mais agentes trabalhando, mais você gasta do seu plano. Não instale os 284.</li><li>O nome do cargo não garante o resultado. É instrução escrita: a IA continua errando, então confira.</li><li>O projeto é aberto, mas o Claude Code precisa de um plano pago ou de uso cobrado.</li><li>A animação do vídeo é ilustrativa: o &quot;revisor.md&quot; é um resumo nosso, não o arquivo original. Não temos ligação com o projeto nem com a Anthropic.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
