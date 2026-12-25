@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corte: o Claude tira as pausas e legenda o seu vídeo · @ihpavanello</title><meta name="description" content="O pedido pronto para colar, o que instalar e os erros comuns.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Corte: o Claude tira as pausas e legenda o seu vídeo</h1>
+<p class="meta">Claude na prática · 25/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhXoqSCMOcG/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Claude Code trabalha dentro de uma pasta do seu computador. Você põe as gravações ali, escreve o que quer e ele usa o FFmpeg, um programa aberto, para cortar, legendar e exportar.</p><p>Como o vídeo foi feito: a cena, os sons e a montagem foram escritos em código pelo Claude, sem abrir um editor. A voz é gerada por IA. É um caminho diferente de editar uma gravação sua, que é o que o pedido abaixo faz.</p><p>Ele acha pausa pelo volume. Não sabe qual foi o seu melhor momento, então diga o que não pode sair.</p></div>
+<h2>Edite o seu</h2><ol><li><h3>1. Instale o Claude Code</h3><p>No Windows, abra o PowerShell e cole. No Mac, siga a página oficial, nos links. Precisa de um plano do Claude que inclua o Claude Code ou de uma conta da API.</p><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button type="button">Copiar</button></div></li><li><h3>2. Instale o FFmpeg</h3><p>No Windows, este comando já traz a versão completa. Depois feche e abra o terminal.</p><div class="cmd"><code>winget install Gyan.FFmpeg</code><button type="button">Copiar</button></div></li><li><h3>3. Instale a transcrição</h3><p>Precisa ter o Python. Na primeira vez ele baixa o modelo de voz; depois, transcreve no seu computador.</p><div class="cmd"><code>python -m pip install -U faster-whisper</code><button type="button">Copiar</button></div></li><li><h3>4. Separe as gravações</h3><p>Crie uma pasta, com outra chamada brutos dentro, e copie os vídeos para lá. Deixe os originais guardados em outro lugar. Abra o terminal na pasta de fora e chame o Claude.</p><div class="cmd"><code>claude</code><button type="button">Copiar</button></div></li><li><h3>5. Cole o pedido</h3><p>Troque o trecho entre colchetes pelo que não pode sair.</p><div class="cmd"><code>Quero editar os vídeos da pasta &quot;brutos&quot;, sem mexer nos originais. Grave tudo numa pasta nova chamada &quot;prontos&quot;.
+
+Para cada vídeo:
+1. Use o ffmpeg para achar as pausas: trechos mais baixos que -35 dB por mais de 0,6 segundo. Corte, mas deixe 0,15 segundo de respiro de cada lado, para não comer sílaba.
+2. Deixe em pé, em 1080x1920. Se o meu rosto ou o assunto não couber no corte central, me mostre um quadro e pergunte antes.
+3. Transcreva em português do Brasil no meu computador, com o faster-whisper, e escreva a legenda com no máximo 4 palavras por vez, branca com contorno preto, longe da borda de baixo.
+4. Exporte em MP4 (H.264 e AAC).
+
+Antes de cortar todos, faça só o primeiro vídeo e me mostre: quantas pausas achou, a duração antes e depois, e três quadros com a legenda. Leia a transcrição e me avise das palavras em que ficou em dúvida, principalmente nomes. Só continue quando eu aprovar.
+
+O que não pode sair de jeito nenhum: [escreva aqui. Exemplo: a parte em que eu dou risada, perto de 1:20].</code><button type="button">Copiar</button></div></li><li><h3>6. Ajuste em uma frase</h3><p>Diga uma coisa de cada vez.</p><div class="cmd"><code>Ficou corrido demais. Deixe 0,3 segundo de respiro em cada corte e refaça só este vídeo.</code><button type="button">Copiar</button></div></li><li><h3>7. Prefere rodar sem o Claude?</h3><p>Este é o programa que testamos. Salve como corte.py na pasta de fora e rode: python corte.py brutos/seu-video.mp4</p><div class="cmd"><code>import re, subprocess, sys
+import numpy as np
+from pathlib import Path
+from faster_whisper import WhisperModel
+
+video = Path(sys.argv[1]).resolve()
+saida = Path(&quot;prontos&quot;).resolve(); saida.mkdir(exist_ok=True)
+roda = lambda *a: subprocess.run([&quot;ffmpeg&quot;, &quot;-hide_banner&quot;, &quot;-y&quot;, *map(str, a)], capture_output=True, text=True, encoding=&quot;utf-8&quot;, errors=&quot;ignore&quot;, cwd=saida)
+
+# 1. acha as pausas (mais baixas que -35 dB por mais de 0,6 s)
+log = roda(&quot;-i&quot;, video, &quot;-af&quot;, &quot;silencedetect=noise=-35dB:d=0.6&quot;, &quot;-f&quot;, &quot;null&quot;, &quot;-&quot;).stderr
+h, m, s = re.search(r&quot;Duration: (\d+):(\d+):([\d.]+)&quot;, log).groups()
+dur = int(h) * 3600 + int(m) * 60 + float(s)
+ini = [float(x) for x in re.findall(r&quot;silence_start: (-?[\d.]+)&quot;, log)]
+fim = [float(x) for x in re.findall(r&quot;silence_end: ([\d.]+)&quot;, log)] + [dur]
+fala, t = [], 0.0
+for a, b in zip(ini, fim):                      # deixa 0,15 s de respiro de cada lado
+    if a + .15 &gt; t: fala.append((t, a + .15))
+    t = max(0, b - .15)
+if dur - t &gt; .2: fala.append((t, dur))
+
+# 2. corta e deixa em pé (corte central, 1080x1920)
+f = &quot;&quot;.join(f&quot;[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{i}];&quot; for i, (a, b) in enumerate(fala))
+f += &quot;&quot;.join(f&quot;[v{i}][a{i}]&quot; for i in range(len(fala))) + f&quot;concat=n={len(fala)}:v=1:a=1[v][a];[v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[p]&quot;
+r = roda(&quot;-i&quot;, video, &quot;-filter_complex&quot;, f, &quot;-map&quot;, &quot;[p]&quot;, &quot;-map&quot;, &quot;[a]&quot;, &quot;-c:v&quot;, &quot;libx264&quot;, &quot;-crf&quot;, &quot;18&quot;, &quot;-c:a&quot;, &quot;aac&quot;, &quot;corte.mp4&quot;)
+if r.returncode: sys.exit(r.stderr[-800:])
+
+# 3. escreve a legenda do vídeo já cortado
+hora = lambda x: f&quot;{int(x // 3600):02}:{int(x % 3600 // 60):02}:{int(x % 60):02},{int(x % 1 * 1000):03}&quot;
+som = subprocess.run([&quot;ffmpeg&quot;, &quot;-v&quot;, &quot;error&quot;, &quot;-i&quot;, str(saida / &quot;corte.mp4&quot;), &quot;-ac&quot;, &quot;1&quot;, &quot;-ar&quot;, &quot;16000&quot;, &quot;-f&quot;, &quot;f32le&quot;, &quot;-&quot;], capture_output=True).stdout
+partes, _ = WhisperModel(&quot;small&quot;, device=&quot;cpu&quot;, compute_type=&quot;int8&quot;).transcribe(np.frombuffer(som, np.float32), language=&quot;pt&quot;, word_timestamps=True)
+p = [w for q in partes for w in q.words]; blocos = [p[i:i + 4] for i in range(0, len(p), 4)]
+(saida / &quot;legenda.srt&quot;).write_text(&quot;&quot;.join(f&quot;{i}\n{hora(b[0].start)} --&gt; {hora(b[-1].end)}\n{&#39;&#39;.join(w.word for w in b).strip()}\n\n&quot; for i, b in enumerate(blocos, 1)), encoding=&quot;utf-8&quot;)
+
+# 4. grava a legenda na imagem
+nome = video.stem + &quot;-pronto.mp4&quot;
+r = roda(&quot;-i&quot;, &quot;corte.mp4&quot;, &quot;-vf&quot;, &quot;subtitles=legenda.srt:force_style=&#39;FontName=Arial,FontSize=13,Bold=1,Outline=2,MarginV=70&#39;&quot;, &quot;-c:v&quot;, &quot;libx264&quot;, &quot;-crf&quot;, &quot;18&quot;, &quot;-c:a&quot;, &quot;copy&quot;, nome)
+print(nome if not r.returncode else r.stderr[-800:], &quot;| pausas:&quot;, len(ini), &quot;| antes&quot;, round(dur, 1), &quot;s, depois&quot;, round(sum(b - a for a, b in fala), 1), &quot;s&quot;)</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://code.claude.com/docs/pt/quickstart">Claude Code, começo rápido</a><a href="https://ffmpeg.org/download.html">FFmpeg</a><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a><a href="https://www.python.org/downloads/">Python</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>O que testamos em 25/12/2026, no Windows: o programa do último passo, num clipe nosso de 18 segundos com duas pausas colocadas de propósito. Ele achou as duas, entregou 14,6 segundos em 1080x1920 e legendou. Não testamos o pedido inteiro numa pasta cheia, nem no Mac.</li><li>Comeu sílaba? Aumente o respiro ou troque -35 dB por -40 dB. Não achou pausa nenhuma? A gravação tem ruído de fundo: tente -30 dB.</li><li>Se o FFmpeg disser que não conhece a opção preset, crf ou subtitles, a sua versão veio incompleta. Instale a do segundo passo.</li><li>O corte central pode deixar gente fora do quadro quando a gravação está deitada. Confira antes de postar.</li><li>A legenda erra nome próprio e palavra em inglês. Leia antes de gravar na imagem.</li><li>O FFmpeg e o faster-whisper são gratuitos. O Claude gasta do seu plano, e muito vídeo de uma vez gasta mais.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
