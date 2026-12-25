@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixa: o robô que mexe no computador, mas fica trancado · @ihpavanello</title><meta name="description" content="O que é o NOCA, da NVIDIA, o que precisa ter, os comandos do guia oficial e o primeiro pedido pronto.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Caixa: o robô que mexe no computador, mas fica trancado</h1>
+<p class="meta">IA e código aberto · 25/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhXoia-TRQ5/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O NOCA (NVIDIA-Labs Open Computer Agent) é um agente de IA que usa um computador como uma pessoa: clica, digita e abre sites. O código é aberto, com licença Apache 2.0, e a NVIDIA o descreve como um kit experimental para pesquisa.</p><p>A ideia de segurança: o agente roda dentro de um ambiente isolado e controla outra máquina, que você separa para ele. Pode ser uma máquina virtual, que é um computador de mentira dentro do seu. Ele só vê a tela dessa máquina. A chave da IA, as senhas das ferramentas e o acesso à máquina ficam do lado de fora.</p><p>Por padrão, ele pede aprovação antes de usar ferramentas, e cada passo fica registrado para você conferir.</p><p>Ele ainda erra bastante. No teste OSWorld 2.1, com 108 tarefas e o Claude Opus 5.5 por trás, a NVIDIA publicou 44,4% de tarefas completas. Em outro mais antigo, o OSWorld 1.0, foram 88,1%.</p></div>
+<h2>Como começar</h2><ol><li><h3>1. Veja se serve para você</h3><p>Não é um aplicativo de instalar e usar: tudo é feito por comandos. Precisa de um Mac com chip Apple, de Linux, ou de Windows com WSL2 (o Linux dentro do Windows), além do Docker, do Cosign e de uma chave de IA. No Mac e no Linux, o guia usa o Multipass para criar a máquina virtual. No Windows, ele pede um segundo computador com Ubuntu, já pronto.</p></li><li><h3>2. Instale o NOCA</h3><p>No terminal do Mac, do Linux ou do Ubuntu no WSL2. O guia oficial usa a versão v0.0.1.</p><div class="cmd"><code>NOCA_TAG=v0.0.1
+curl -fsSL &quot;https://github.com/NVIDIA/NOCA/releases/download/$NOCA_TAG/install.sh&quot; | NOCA_INSTALL_VERSION=&quot;$NOCA_TAG&quot; sh
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+noca version</code><button type="button">Copiar</button></div></li><li><h3>3. Ligue o ambiente isolado</h3><p>No Linux e no WSL2, antes disso o guia pede para configurar onde as senhas ficam guardadas.</p><div class="cmd"><code>noca gateway start
+noca gateway status</code><button type="button">Copiar</button></div></li><li><h3>4. Conecte uma IA</h3><p>Você escolhe o modelo e usa a sua própria chave. O guia mostra com o catálogo da NVIDIA. A chave é digitada no seu terminal, nunca no pedido para o agente. O serviço de IA pode cobrar pelo uso.</p></li><li><h3>5. Crie o computador dele</h3><p>No Mac e no Linux. O primeiro comando cria uma máquina virtual com Ubuntu 24.04. Anote o nome que aparece na lista.</p><div class="cmd"><code>noca vm create --service-tag &quot;$NOCA_TAG&quot;
+noca vm list</code><button type="button">Copiar</button></div></li><li><h3>6. Crie o agente e ligue os dois</h3><p>Troque NOME-DA-MAQUINA pelo nome que apareceu na lista.</p><div class="cmd"><code>noca sandbox create --name docs-native --base-tag &quot;$NOCA_TAG&quot; --pull-policy always
+noca sandbox link docs-native NOME-DA-MAQUINA</code><button type="button">Copiar</button></div></li><li><h3>7. Primeiro pedido, sem risco</h3><p>É o exemplo do guia, em português: ele só olha a tela e descreve.</p><div class="cmd"><code>noca task start docs-native --task-id primeira-tarefa --query &#39;Tire um print da área de trabalho e descreva em português o que aparece. Não mexa em aplicativos nem altere arquivos.&#39;</code><button type="button">Copiar</button></div></li><li><h3>8. Acompanhe e confira</h3><p>Se ele estiver esperando a sua aprovação, o primeiro comando mostra. Os outros trazem a resposta e a lista do que ele fez.</p><div class="cmd"><code>noca task status docs-native --task-id primeira-tarefa
+noca task result docs-native --task-id primeira-tarefa
+noca task events docs-native --task-id primeira-tarefa --limit 100</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/NVIDIA/NOCA">NOCA no GitHub</a><a href="https://github.com/NVIDIA/NOCA/blob/main/hosted_docs/docs/quickstart/index.mdx">Guia de início</a><a href="https://github.com/NVIDIA/NOCA/blob/main/hosted_docs/docs/quickstart/requirements.mdx">O que precisa ter</a><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope">Como a NVIDIA pensou a segurança</a><a href="https://github.com/NVIDIA/NOCA/blob/main/examples/demos/README.md">Exemplos de tarefas</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Nós não instalamos nem testamos o NOCA. Os comandos vêm do guia oficial, lido em 25/12/2026, e o pedido em português é tradução nossa.</li><li>O isolamento vale quando a máquina dele é separada. O NOCA também aceita controlar o próprio computador em que você está: nesse caso ele vê a sua tela. Para começar, use uma máquina à parte.</li><li>Dentro da máquina que você der, ele tem o acesso da conta que estiver aberta. Não entre no banco, no e-mail nem em redes sociais por lá.</li><li>O código é aberto, mas a IA que você conectar pode cobrar.</li><li>É versão inicial e muda rápido. Em 23/12/2026 já saiu a v0.0.2. Confira o guia antes de copiar.</li><li>A animação do vídeo é ilustrativa. Não temos ligação com a NVIDIA.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
