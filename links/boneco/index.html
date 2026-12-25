@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boneco: uma foto vira 3D escrito em código · @ihpavanello</title><meta name="description" content="A skill aberta img2threejs, o pedido pronto para colar e o hipopótamo do vídeo para você girar.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<style>.cmd.longo{display:block;padding:16px}.cmd.longo code{display:block;white-space:pre-wrap;color:var(--t);font-size:14.5px}.cmd.longo button{margin-top:14px;width:100%}.demo{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border:1px solid var(--l);border-radius:18px;background:var(--c)}.nota{color:var(--s);font-size:15px;margin-top:12px}</style><a class="topo" href="../">← Todos os vídeos</a>
+<h1>Boneco: uma foto vira 3D escrito em código</h1>
+<p class="meta">Claude na prática · 25/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhXXlGYKRt4/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O img2threejs é uma skill aberta (licença Apache 2.0). Ela ensina o Claude Code a olhar a foto de um objeto e reconstruir esse objeto em código, com a biblioteca Three.js. O resultado abre no navegador e dá para mudar cor, tamanho e movimento.</p><p>Como o vídeo foi feito: o Claude olhou a foto e escreveu o hipopótamo em código com a mesma ideia. A skill em si não foi usada nele. Por isso o seu resultado pode sair diferente.</p><p>Uma foto só não mostra as costas nem o lado de dentro. O que falta é chute da IA, e o próprio projeto avisa isso.</p></div>
+<h2>Faça o seu</h2><ol><li><h3>1. Escolha uma foto boa</h3><p>Um objeto só, inteiro no quadro, fundo limpo e luz clara. Meio de lado é melhor do que de frente. Use foto sua ou com licença livre.</p></li><li><h3>2. Instale a skill</h3><p>Precisa ter o Claude Code, o Node e o Python 3.10 ou mais novo. Cole no terminal. Ele baixa o projeto e liga nos programas de IA que encontrar.</p><div class="cmd"><code>npx --yes img2threejs@latest install</code><button type="button">Copiar</button></div></li><li><h3>3. Mande a foto com este pedido</h3><p>Abra o Claude Code numa pasta nova e anexe a foto.</p><div class="cmd"><code>Use a skill img2threejs. Reconstrua o objeto desta foto em Three.js, em código editável, sem usar gerador de malha pago. Compare o seu resultado com a foto, me mostre de perto os detalhes e avise o que você teve que inventar.</code><button type="button">Copiar</button></div></li><li><h3>4. Corrija por partes</h3><p>Não peça tudo de novo. Aponte uma coisa de cada vez.</p><div class="cmd"><code>Compare com a foto de novo. O focinho está mais estreito do que deveria e a cor está clara demais. Corrija só essas duas coisas e me mostre antes e depois.</code><button type="button">Copiar</button></div></li><li><h3>5. Dê vida</h3><p>Como é código, dá para pedir mudança direto.</p><div class="cmd"><code>Agora faça ele andar no lugar, com as pernas alternadas, e crie um botão para trocar a cor.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Gire o hipopótamo</h2><iframe class="demo" src="exemplo.html" title="Gire o hipopótamo" loading="lazy"></iframe><p class="nota">Arraste para girar e toque nos botões. Ele é montado em código no seu aparelho, sem baixar modelo 3D pronto. <a href="exemplo.html">Abrir em tela cheia</a></p><h2>Links oficiais</h2><div class="links"><a href="https://github.com/img2threejs/img2threejs">img2threejs no GitHub</a><a href="https://img2threejs.io/">Galeria de exemplos</a><a href="https://www.metmuseum.org/art/collection/search/544227">A foto original no The Met</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>A skill é de graça, mas usa o seu plano do Claude. Reconstruir um objeto gasta bastante mensagem.</li><li>Alguns modos dela usam geradores pagos (Tripo e Hyper3D). O pedido acima evita esses modos.</li><li>Conferido em 25/12/2026, versão 2.5.0. Não instalamos a skill para este vídeo.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
