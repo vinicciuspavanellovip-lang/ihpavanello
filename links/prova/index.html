@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antes do “consertei”, peça a prova · @ihpavanello</title><meta name="description" content="Um pedido pronto que faz a inteligência artificial mostrar o erro acontecendo antes de mexer, e repetir o mesmo teste no fim. Tem versão para programador e para quem nunca programou.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Antes do “consertei”, peça a prova</h1>
+<p class="meta">Claude Code · 26/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/Dhbjub4vzUU/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Quando a IA responde “corrigido” sem ter visto o erro acontecer, ela está apostando. Pode até acertar, mas nem ela nem você têm como saber. É o encanador que troca a peça e vai embora sem abrir a água.</p><p>O pedido desta página muda a ordem: primeiro um teste que mostra o erro, depois 3 a 5 causas possíveis, uma testada de cada vez, e no fim o mesmo teste de novo. Se antes falhava e agora passa, você tem uma prova.</p><p>A documentação oficial do Claude Code vai na mesma direção: recomenda pedir evidência (o comando rodado e a saída dele, ou uma captura de tela), e dá como exemplo escrever um teste que falha reproduzindo o problema antes de consertar. As 3 a 5 causas e a ordem dos passos são sugestão nossa.</p></div>
+<h2>O pedido pronto para copiar</h2><ol><li><h3>1. Versão para quem não programa</h3><p>Serve para planilha, site, receita, configuração do celular. Troque o que está entre colchetes e cole no Claude ou em outra IA de conversa.</p><div class="cmd"><code>Não conserte nada ainda.
+
+O que era para acontecer: [ex.: a coluna Total deveria somar 1.250]
+O que acontece de verdade: [ex.: aparece #ERRO na célula D8]
+O que eu já tentei: [ex.: refiz a fórmula duas vezes]
+
+1. Antes de tudo, me diga qual é o teste mais simples que mostra esse erro acontecendo. Se você consegue testar aí, teste e me mostre o resultado. Se não consegue, me diga o que eu devo fazer e espere a minha resposta.
+2. Liste de 3 a 5 causas possíveis, da mais provável para a menos provável, em linguagem simples.
+3. Vamos testar uma causa de cada vez. Mude uma coisa só, repita o teste e anote se o erro continua.
+4. Quando achar a causa, explique em duas frases e faça o menor conserto possível.
+5. Repita o mesmo teste do passo 1 e me mostre o resultado novo ao lado do antigo.
+
+Se você não conseguiu testar alguma parte, escreva &quot;não testei&quot; em vez de dizer que está corrigido.</code><button type="button">Copiar</button></div></li><li><h3>2. Versão para programador</h3><p>Para o Claude Code ou outro assistente que roda comandos no seu projeto.</p><div class="cmd"><code>Temos um bug. Não edite nenhum arquivo do projeto até eu ver o erro reproduzido.
+
+Sintoma: [o que o usuário vê]
+Esperado: [o que deveria acontecer]
+Onde olhar primeiro: [pasta ou arquivo, se souber]
+Acontece sempre ou às vezes: [sempre / às vezes]
+
+1. Reproduza: escreva um teste que falha por causa deste bug, ou um comando que mostre o erro. Rode e cole o comando com a saída.
+2. Levante de 3 a 5 hipóteses. Para cada uma, diga que resultado confirmaria e que resultado descartaria.
+3. Teste uma hipótese por vez, da mais barata para a mais cara. Desfaça a mudança de teste antes de passar para a próxima.
+4. Com a causa confirmada, faça o menor conserto que ataca a causa, não o sintoma.
+5. Rode exatamente o mesmo comando do passo 1 e cole a saída nova. Depois rode o resto dos testes.
+
+No fim, entregue: causa, arquivo e linha, saída antes, saída depois, e o que ficou sem testar. Se não conseguir reproduzir, pare e me diga o que falta.</code><button type="button">Copiar</button></div></li><li><h3>3. Exemplo: o bolo que não cresce</h3><p>Aqui o teste é você quem faz, na cozinha. A IA só organiza.</p><div class="cmd"><code>Meu bolo não cresce. Não me dê outra receita ainda. A receita é esta: [cole]. Liste de 3 a 5 causas possíveis e, para cada uma, um teste barato que eu faça em casa, como pôr uma colher de fermento em água quente para ver se borbulha. Vamos testar uma de cada vez. Eu conto o resultado e só depois você muda a receita.</code><button type="button">Copiar</button></div></li><li><h3>4. Se ela disser “corrigido” sem mostrar nada</h3><p>Uma frase curta para mandar na hora.</p><div class="cmd"><code>Qual teste você rodou para saber que está corrigido? Mostre o resultado de antes e o de depois. Se não rodou, diga que não rodou.</code><button type="button">Copiar</button></div></li><li><h3>5. Quando não vale a pena</h3><p>Erro de digitação, cor errada, texto trocado: se você enxerga de cara o que é e o conserto é de uma linha, peça direto. Também não ajuda quando o erro ainda não pode ser repetido. Nesse caso, junte primeiro a mensagem de erro, o horário e o que você estava fazendo.</p><div class="cmd"><code>É um erro pequeno e eu já sei onde está: [o quê e onde]. Corrija só isso e me mostre como ficou.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://code.claude.com/docs/en/best-practices">Boas práticas do Claude Code (documentação oficial, em inglês)</a><a href="https://code.claude.com/docs/en/common-workflows">Fluxos comuns, com a parte de consertar erros (documentação oficial, em inglês)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não medimos quanto este pedido melhora o acerto. Ele deixa o resultado mais fácil de conferir, mas não garante o conserto.</li><li>Os pedidos foram escritos por nós e não foram testados em todas as ferramentas.</li><li>Um chat comum nem sempre consegue rodar o teste. Quando não consegue, quem testa é você.</li><li>Rodar mais testes gasta mais tempo e mais do seu limite de uso.</li><li>Não cole senha, chave ou dado de cliente no pedido.</li><li>Antes de deixar a IA mexer em arquivo importante, guarde uma cópia.</li><li>A cena do vídeo é ilustração nossa.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
