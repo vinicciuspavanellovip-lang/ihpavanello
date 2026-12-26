@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rastro: ache as contas que você esqueceu · @ihpavanello</title><meta name="description" content="O Sherlock procura o seu nome de usuário em mais de 400 sites. Veja como rodar, conferir e fechar o que é seu.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Rastro: ache as contas que você esqueceu</h1>
+<p class="meta">Ferramentas · 26/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhbRzLhRzUx/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Conta velha continua valendo. Se a senha dela vazou e você repete essa senha em outro lugar, o problema chega na conta que você usa hoje.</p><p>O Sherlock é um programa de código aberto (licença MIT). Você digita um nome de usuário e ele pergunta a mais de 400 sites se existe um perfil com esse nome. No fim, entrega uma lista de links.</p><p>Ele não prova que a conta é sua. Outra pessoa pode usar o mesmo nome, e às vezes o site responde errado. Por isso a lista é só o começo: você confere um por um.</p></div>
+<h2>Do usuário antigo à conta fechada</h2><ol><li><h3>1. Anote os seus usuários antigos</h3><p>Só os seus: o de hoje, o da época do colégio, o do primeiro jogo. Não pesquise o usuário de outra pessoa.</p></li><li><h3>2. Instale</h3><p>Precisa do Python e do pipx no computador. Este é o comando que está na página oficial.</p><div class="cmd"><code>pipx install sherlock-project</code><button type="button">Copiar</button></div></li><li><h3>3. Procure o seu usuário</h3><p>Troque pelo seu. A opção do fim salva o resultado numa planilha CSV.</p><div class="cmd"><code>sherlock seu_usuario_antigo --csv</code><button type="button">Copiar</button></div></li><li><h3>4. Confira cada link</h3><p>Abra o perfil e veja se a foto, a data e os textos são seus. Não é seu? Deixe quieto. Na dúvida, peça a recuperação de senha no próprio site, com o seu e-mail.</p></li><li><h3>5. Feche o que não usa</h3><p>Entre na conta e procure por excluir ou encerrar nas configurações. O Just Delete Me reúne os links de exclusão de muitos sites. Antes, salve fotos e textos que quiser guardar.</p></li><li><h3>6. Proteja o que vai ficar</h3><p>Coloque uma senha diferente em cada site, guardada num gerenciador de senhas, e ligue a verificação em duas etapas. Comece pelo e-mail, porque ele recupera todas as outras.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/sherlock-project/sherlock">Sherlock no GitHub</a><a href="https://sherlockproject.xyz/installation">Como instalar (site oficial)</a><a href="https://justdeleteme.xyz/">Just Delete Me: onde excluir cada conta</a><a href="https://haveibeenpwned.com/">Have I Been Pwned: veja se o seu e-mail apareceu em vazamento</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Use só nos seus próprios usuários. Vigiar ou expor outra pessoa pode causar dano e dar problema com a lei.</li><li>Conferido no GitHub oficial em 26/12/2026: licença MIT e mais de 124 mil estrelas. Comandos podem mudar.</li><li>Não instalamos nem rodamos o programa. A cena do vídeo é ilustração nossa.</li><li>Conta que não aparece na lista ainda pode existir: ele só procura por nome de usuário, não por e-mail.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
