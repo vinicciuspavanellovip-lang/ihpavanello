@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrugada: um faz, outro confere, tu aprova · @ihpavanello</title><meta name="description" content="O criador do Claude Code elogiou uma função sem lembrar que a ideia era dele. Aqui estão os pedidos pra dividir o trabalho entre vários Claudes.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Madrugada: um faz, outro confere, tu aprova</h1>
+<p class="meta">Claude Code · 26/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhbDCxUR9sW/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Na entrevista ao Lex Fridman publicada em 20 de dezembro de 2026, Boris Cherny, criador do Claude Code, contou que elogiou uma função nova num canal interno e agradeceu quem tinha feito. Um colega respondeu que achava que tinha sido ele mesmo.</p><p>Na noite anterior, ele tinha resmungado a ideia pro robô dele. Um Claude escreveu o código, outro revisou, outro procurou falha de segurança, outro olhou a privacidade e mais um aprovou. A função foi para a versão de uso interno dos funcionários, e ele viu no dia seguinte.</p><p>A ideia que dá pra copiar é separar os papéis: quem faz não é quem confere. A diferença é que a Anthropic tem uma estrutura montada pra isso. No seu projeto, a aprovação final deve ser sua.</p></div>
+<h2>Monte o seu turno da noite</h2><ol><li><h3>1. Crie os conferentes</h3><p>No Claude Code, dentro da pasta do projeto, cole este pedido. Ele cria ajudantes separados, que ficam salvos em arquivos de texto.</p><div class="cmd"><code>Crie três subagentes neste projeto, em .claude/agents/, só com permissão de leitura (Read, Grep, Glob):
+1. revisor: procura erro de lógica no que mudou.
+2. seguranca: procura senha exposta, falta de permissão e entrada sem validação.
+3. privacidade: lista os dados pessoais coletados, onde ficam e quem vê.
+Cada um deve responder com arquivo, linha, risco e como eu confirmo. Me mostre os arquivos antes de salvar.</code><button type="button">Copiar</button></div></li><li><h3>2. Conte a ideia do seu jeito</h3><p>Pode ser bagunçado. Troque o que está entre colchetes.</p><div class="cmd"><code>Tive esta ideia: [conte do seu jeito].
+Antes de escrever código, me devolva em até 5 linhas o que você entendeu, o que fica de fora e como vamos saber que ficou pronto. Espere o meu ok.</code><button type="button">Copiar</button></div></li><li><h3>3. Um faz, os outros conferem</h3><p>Use depois de aprovar o resumo.</p><div class="cmd"><code>Pode fazer, numa branch separada. Quando terminar, rode os testes e chame os subagentes revisor, seguranca e privacidade no que mudou.
+Corrija o que for real e rode de novo. Não junte com a versão principal e não publique.</code><button type="button">Copiar</button></div></li><li><h3>4. Passe as revisões que já vêm prontas</h3><p>A primeira procura erros. A segunda procura falhas de segurança e precisa do projeto ligado a um repositório remoto (origin).</p><div class="cmd"><code>/code-review
+/security-review</code><button type="button">Copiar</button></div></li><li><h3>5. A última olhada é sua</h3><p>Peça um resumo que dê pra entender e teste com as próprias mãos.</p><div class="cmd"><code>Me explique em linguagem simples o que mudou, o que cada conferente achou e o que ficou sem resolver.
+Depois liste 5 coisas pra eu testar na tela antes de aprovar.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript">Transcrição oficial da entrevista (em inglês)</a><a href="https://code.claude.com/docs/en/sub-agents">Como criar subagentes</a><a href="https://code.claude.com/docs/en/commands">Todos os comandos do Claude Code</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Conferido em 26/12/2026. Comandos podem mudar.</li><li>A história é o relato dele na entrevista. Os pedidos desta página são nossos, não são os que a Anthropic usa.</li><li>Não testamos estes pedidos em todo tipo de projeto. Vários conferentes gastam mais do seu limite de uso.</li><li>Um Claude aprovar o outro não garante que está certo. Leia e teste antes de publicar, ainda mais com login, pagamento ou dados pessoais.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
