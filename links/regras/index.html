@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faxina nas regras do teu Claude · @ihpavanello</title><meta name="description" content="Um pedido pronto que faz o Claude apontar quais instruções tuas estão repetidas, contraditórias ou vencidas, sem apagar nada sozinho. Tem versão para o aplicativo e para o Claude Code.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Faxina nas regras do teu Claude</h1>
+<p class="meta">Claude Code · 26/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/Dhb3vGIBoAl/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Quem usa o Claude há um tempo vai juntando instrução: &quot;seja breve&quot;, &quot;explique tudo&quot;, &quot;sempre liste&quot;, &quot;nunca liste&quot;. São bilhetes na porta da geladeira. Alguns foram escritos para um modelo antigo e ninguém tirou.</p><p>A documentação oficial do Claude Code trata disso. Ela diz que, se duas instruções se contradizem, o Claude pode escolher uma delas arbitrariamente, e recomenda revisar o arquivo de tempos em tempos para tirar o que está vencido ou em conflito. Também diz que arquivo comprido demais faz as regras serem menos seguidas (a meta sugerida é ficar abaixo de 200 linhas).</p><p>O guia oficial de pedidos dá exemplos: instrução em tom de alerta, escrita para modelos que demoravam a usar uma ferramenta, pode fazer os modelos seguintes usarem demais. E o guia do Opus 5.6 sugere tirar regras de estilo vencidas quando o texto dele sai difícil de ler.</p><p>Isso não quer dizer apagar tudo. O mesmo guia do Opus 5.6 manda manter os pedidos que você já usava no Opus 5.5 e mudar só onde aparecer um problema.</p></div>
+<h2>A faxina, passo a passo</h2><ol><li><h3>1. 1. Guarde uma cópia</h3><p>No aplicativo: clique nas suas iniciais, depois Configurações e &quot;Your Claude&quot; (no layout antigo, &quot;Account&quot;). Copie o texto de &quot;Instructions&quot; para um bloco de notas. O nome em português pode variar. No Claude Code: copie o arquivo CLAUDE.md para outro nome.</p></li><li><h3>2. 2. Versão para quem usa o aplicativo</h3><p>Cole numa conversa nova, com as suas instruções no lugar indicado.</p><div class="cmd"><code>Estas são as instruções que eu deixei salvas para você. Não mude nada ainda, só analise.
+
+[cole aqui as suas instruções]
+
+Monte uma tabela com uma linha por regra e estas colunas:
+- Regra (copie o texto)
+- Situação: manter, repetida, contradiz outra, vencida ou vaga
+- Por quê, em uma frase
+- Com qual outra regra ela briga, se for o caso
+
+Considere vencida a regra que fala de algo que eu não uso mais, de um projeto que acabou ou de um defeito que você talvez não tenha mais.
+Se não tiver certeza, escreva &quot;não sei&quot; e me faça uma pergunta.
+Nunca sugira tirar regra de segurança, de privacidade ou de pedir a minha confirmação antes de agir.
+
+No fim, diga qual regra eu deveria testar tirar primeiro, só uma, e me dê um pedido para eu comparar a resposta com ela e sem ela.</code><button type="button">Copiar</button></div></li><li><h3>3. 3. Versão para quem usa o Claude Code</h3><p>Existe um comando oficial para isso. Ele procura instruções escritas para modelos antigos, referências a arquivos que não existem mais e arquivos que se contradizem. Entrega um relatório e só muda alguma coisa se você pedir.</p><div class="cmd"><code>/doctor prompt-audit</code><button type="button">Copiar</button></div></li><li><h3>4. 4. Tire uma por vez e compare</h3><p>Escolha um pedido que você faz sempre. Rode com a regra, depois tire só ela e rode igual em uma conversa nova. Repita umas três vezes, porque a resposta varia sozinha.</p><div class="cmd"><code>Vou te mostrar duas respostas para o mesmo pedido, A e B. Não vou dizer qual é qual.
+
+Pedido: [cole o pedido]
+Resposta A: [cole]
+Resposta B: [cole]
+
+Compare nestes pontos: seguiu o que foi pedido, está correta, está clara, tem o tamanho certo. Diga qual é melhor em cada ponto e por quê. Se forem equivalentes, diga que são equivalentes.</code><button type="button">Copiar</button></div></li><li><h3>5. 5. Decida</h3><p>Ficou igual ou melhor sem a regra? Deixe fora. Piorou? Devolva da cópia. Depois passe para a próxima.</p></li><li><h3>6. O que não tirar</h3><p>Regra que protege você: não mostrar senha nem chave, não apagar arquivo sem confirmar, não enviar mensagem ou publicar sem o seu sim, cuidado com dado de cliente. Também não tire informação que o Claude não tem como adivinhar, como o nome do projeto ou o seu jeito de trabalhar.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://code.claude.com/docs/en/memory">Memória e CLAUDE.md, com a auditoria das instruções (documentação oficial, em inglês)</a><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Boas práticas de pedidos (documentação oficial, em inglês)</a><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Guia de pedidos do Opus 5.6 (documentação oficial, em inglês)</a><a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Onde ficam as instruções no aplicativo (ajuda oficial, em inglês)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não medimos quanto a faxina melhora as respostas. Pode não mudar nada no seu caso, por isso o passo de comparar.</li><li>O aviso sobre regras que se contradizem está na página do CLAUDE.md, do Claude Code. Aplicar a mesma ideia às instruções do aplicativo é sugestão nossa.</li><li>Os pedidos foram escritos por nós e não foram testados em um caso real. O comando /doctor prompt-audit é oficial, e nós não rodamos ele para esta página.</li><li>O Claude pode errar ao dizer que uma regra está vencida. Quem decide é você.</li><li>Antes de colar as instruções, tire senha, chave e dado de cliente.</li><li>A cena do vídeo é ilustração nossa.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
