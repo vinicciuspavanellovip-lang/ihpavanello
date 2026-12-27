@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina: assine o PDF sem imprimir · @ihpavanello</title><meta name="description" content="O Documenso é um programa de código aberto para mandar PDF e recolher assinatura pela tela. Aqui estão o passo a passo, dois pedidos prontos para o Claude e o que conferir antes.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Oficina: assine o PDF sem imprimir</h1>
+<p class="meta">Ferramentas · 27/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DhcU3KYB4Ps/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Imprimir uma folha, assinar, tirar foto e mandar de volta dá trabalho e ainda deixa o documento torto. Um serviço de assinatura eletrônica faz isso pelo navegador.</p><p>O Documenso faz esse papel com o código aberto (licença AGPL-3.0). Você envia o PDF, marca onde cada um assina e ele manda um e-mail com o link. Quando todos terminam, cada um recebe a cópia assinada.</p><p>Dá para usar no site deles. Em 27/12/2026, a página de preços mostrava a conta grátis com 5 documentos por mês, até 10 pessoas por documento e sem pedir cartão. Isso pode mudar, então confira na página.</p><p>Quem entende de servidor também pode instalar uma cópia própria. Precisa de banco PostgreSQL, um serviço de e-mail e um certificado de assinatura, então não é um clique.</p></div>
+<h2>Do PDF até a cópia assinada</h2><ol><li><h3>1. 1. Confira o documento antes</h3><p>Anexe o PDF no Claude com este pedido. Se tiver dado sensível, tire ou cubra antes.</p><div class="cmd"><code>Vou mandar este documento em PDF para assinatura eletrônica. Antes disso, leia e me ajude a conferir. Não invente nada e não me diga que ele tem validade garantida.
+
+[anexe o PDF, sem dado sensível]
+
+1. Quem precisa assinar? Liste cada pessoa e o papel dela.
+2. Em que página e em que ponto cada um assina? Falta campo de data, nome completo ou rubrica?
+3. Tem espaço em branco, valor ou data que ficou sem preencher?
+4. O próprio documento exige alguma forma de assinatura, como firma reconhecida, cartório, certificado digital ou testemunhas? Copie o trecho.
+5. Quais dúvidas eu devo levar para quem vai receber o documento, ou para um advogado, antes de mandar?</code><button type="button">Copiar</button></div></li><li><h3>2. 2. Crie a conta e envie o PDF</h3><p>No site do Documenso, crie a conta e clique em Upload Document. Só aceita PDF, de até 50 MB. O nome dos botões em português pode variar.</p></li><li><h3>3. 3. Coloque quem vai assinar</h3><p>Informe nome e e-mail de cada pessoa e escolha o papel: quem assina, quem só aprova, quem só lê ou quem só recebe cópia. Se a ordem importa, ligue a ordem de assinatura.</p></li><li><h3>4. 4. Marque onde assina</h3><p>Escolha a pessoa e arraste o campo de assinatura até o lugar certo da página. Dá para pôr nome, data e iniciais. Cada um que assina precisa de pelo menos um campo.</p></li><li><h3>5. 5. Mande e avise a pessoa</h3><p>Confira tudo e envie. Ela recebe um e-mail com o link. Vale mandar esta mensagem por fora, porque muita gente desconfia de link, e com razão.</p><div class="cmd"><code>Escreva uma mensagem curta e educada para eu mandar junto com um documento para assinar pela internet.
+
+Pessoa: [nome]
+Documento: [qual é]
+Prazo: [data]
+
+Explique que ela vai receber um e-mail com um link, que pode assinar pela tela, sem imprimir, e que deve ler tudo antes. Diga de qual endereço de e-mail eu estou mandando, para ela poder confirmar comigo que não é golpe.</code><button type="button">Copiar</button></div></li><li><h3>6. 6. Guarde a cópia</h3><p>Quando todos assinam, cada um recebe o documento completo. Baixe a sua e guarde num lugar seu.</p></li><li><h3>7. Quando conferir antes</h3><p>Imóvel, cartório, banco, órgão público, testamento e tudo que peça firma reconhecida ou certificado digital. Pergunte a quem vai receber qual assinatura é aceita. Para muita coisa no Brasil, a assinatura do gov.br é outra opção, e o link está abaixo.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://documenso.com">Site do Documenso (em inglês)</a><a href="https://documenso.com/pricing">Preços e conta grátis (em inglês)</a><a href="https://docs.documenso.com/docs/users/getting-started/send-first-document">Como mandar o primeiro documento (documentação oficial, em inglês)</a><a href="https://docs.documenso.com/docs/compliance/signature-levels">Tipos de assinatura que ele atende (documentação oficial, em inglês)</a><a href="https://github.com/documenso/documenso">Código no GitHub</a><a href="https://www.gov.br/governodigital/pt-br/identidade/assinatura-eletronica">Assinatura eletrônica do gov.br</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não criamos conta nem testamos o Documenso. O passo a passo vem da documentação oficial.</li><li>Isto não é orientação jurídica. A documentação do Documenso cita leis dos Estados Unidos e a assinatura simples da União Europeia, e não promete validade no Brasil. A assinatura avançada e a qualificada europeias aparecem como planejadas.</li><li>O limite da conta grátis é o que estava na página de preços em 27/12/2026 e pode mudar.</li><li>No site deles, o documento e os dados de quem assina ficam guardados com a empresa. Não envie o que não puder sair da sua mão.</li><li>Os dois pedidos para o Claude foram escritos por nós e não foram testados em caso real. Ele pode errar na leitura do documento.</li><li>A tela que aparece no vídeo é ilustração nossa, não é a tela do programa.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
