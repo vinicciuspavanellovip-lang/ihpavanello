@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa: escreva uma frase e veja o cenário do jogo nascer · @ihpavanello</title><meta name="description" content="O Roblox Studio ganhou, em fase de teste, um comando que monta uma cena inteira a partir de texto ou imagem. No Blender, o Claude mexe na sua cena por um conector oficial. Aqui estão as frases prontas para os dois.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Mapa: escreva uma frase e veja o cenário do jogo nascer</h1>
+<p class="meta">Claude · 27/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/Dhd5sA6iPWi/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Em 30/10/2026, a equipe do Roblox apresentou o Scene Generation, em beta, dentro do Roblox Studio. Você escreve o que quer (ou manda uma imagem) e ele monta uma cena com modelos, texturas e terreno. Segundo eles, cada geração costuma levar de 2 a 3 minutos.</p><p>A cena vem em peças que podem ser editadas uma a uma. A própria equipe apresenta isso como rascunho para testar ideias depressa, não como jogo pronto: regras, personagens e diversão continuam com você.</p><p>No Blender o caminho é outro. O conector oficial, feito pelo Blender Lab, dá ao Claude acesso à cena aberta pela API Python do Blender. A página oficial diz que funciona com qualquer plano do Claude, inclusive o grátis, no Claude Desktop, com o Blender 4.2 ou mais novo aberto no mesmo computador.</p><p>São duas ferramentas separadas: o gerador de cena do Roblox não usa o Claude.</p></div>
+<h2>Da frase ao mapa</h2><ol><li><h3>1. No Roblox Studio, chame o gerador de cena</h3><p>Abra o Assistente e use o comando, ou clique com o botão direito na área 3D e escolha Generate &gt; Scene. Se não aparecer, o teste pode ainda não estar liberado para você.</p><div class="cmd"><code>/generate_scene uma ilha pequena com um rio no meio, uma ponte de madeira em arco, um castelo claro de telhado vermelho no ponto mais alto, duas casinhas e árvores nas bordas. Estilo de brinquedo de cerâmica, cores vivas.</code><button type="button">Copiar</button></div></li><li><h3>2. Diga também o que não quer</h3><p>O guia oficial recomenda descrever o que deve e o que não deve aparecer. Serve para não estragar o terreno que você já tem.</p><div class="cmd"><code>/generate_scene um grupo de casas sobre o terreno que já existe; não gere terreno novo.</code><button type="button">Copiar</button></div></li><li><h3>3. Monte mapa grande por partes</h3><p>Repita a mesma descrição de estilo em cada parte. Isso ajuda a combinar, mas não garante que fique idêntico.</p><div class="cmd"><code>/generate_scene Mesmo estilo de antes: brinquedo de cerâmica, cores vivas, cantos arredondados. Agora só a vila do porto: um cais de madeira, três barracas de feira e um farol baixo. Não gere montanhas.</code><button type="button">Copiar</button></div></li><li><h3>4. No Blender, ligue o conector</h3><p>No Claude Desktop, procure Blender na lista de conectores e adicione. Depois instale o complemento pela página do Blender Lab e, em Edit &gt; Preferences &gt; Add-ons, inicie o servidor. Salve uma cópia do arquivo antes: o Claude vai alterar a cena aberta.</p></li><li><h3>5. Peça a cena por etapas</h3><p>Este pedido foi escrito por nós. Etapas curtas facilitam conferir e voltar atrás.</p><div class="cmd"><code>Você está conectado ao meu Blender, com uma cena vazia. Quero uma ilha simples para um jogo, feita só com formas básicas.
+
+1. Primeiro me diga o plano: lista de objetos, tamanhos e nomes. Espere o meu ok.
+2. Depois do ok, crie só o terreno, em peças separadas, e pare para eu olhar.
+3. Em seguida, a ponte e o castelo, cada parte como objeto próprio e com nome claro.
+4. Por fim, árvores e casas.
+
+Regras: não apague nada que já exista, não baixe nada da internet e não salve o arquivo por mim. Se algo falhar, diga o que falhou.</code><button type="button">Copiar</button></div></li><li><h3>6. Confira antes de usar no jogo</h3><p>Ande pelo mapa, teste as colisões, veja se há peça flutuando e se o jogo continua leve. A primeira versão é rascunho.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://devforum.roblox.com/t/introducing-scene-generation-prototype-scenes-faster/4966611">Anúncio do Scene Generation, com exemplos de frases (fórum oficial do Roblox, em inglês)</a><a href="https://create.roblox.com/docs/assistant/guide">Guia do Assistente do Roblox Studio (documentação oficial, em inglês)</a><a href="https://claude.com/resources/tutorials/using-the-blender-connector-in-claude">Como ligar o Blender ao Claude (tutorial oficial, em inglês)</a><a href="https://claude.com/connectors/blender">Conector do Blender no Claude (página oficial, em inglês)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>A ilha do vídeo é animação nossa, feita em código. Ela não saiu do Roblox Studio nem do Blender e não mostra o resultado real dessas ferramentas.</li><li>Não testamos o Scene Generation nem o conector do Blender. O que está aqui vem das páginas oficiais, lidas em 27/12/2026.</li><li>O Scene Generation está em beta: comando, limites e acesso podem mudar. O tempo de 2 a 3 minutos é o que a equipe do Roblox informa.</li><li>O conector executa código no Blender aberto no seu computador. Trabalhe em uma cópia e leia o que ele propõe antes de aceitar.</li><li>Os pedidos em português foram escritos por nós. Se o resultado sair estranho, tente em inglês.</li><li>Página independente, sem vínculo com Roblox, Blender ou Anthropic.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
