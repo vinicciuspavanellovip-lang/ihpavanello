@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouvido: transforme áudio em texto no seu próprio computador · @ihpavanello</title><meta name="description" content="Passo a passo do Buzz, um programa de código aberto que transcreve áudio e vídeo sem mandar o arquivo para a internet.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Ouvido: transforme áudio em texto no seu próprio computador</h1>
+<p class="meta">Ferramentas · 27/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DheL3nYMkCG/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Buzz é um programa gratuito e de código aberto, com licença MIT. Ele usa o Whisper, modelo de transcrição criado pela OpenAI, rodando dentro da sua máquina.</p><p>Você baixa o programa e um modelo. A partir daí, segundo a documentação oficial, dá para usar sem internet.</p><p>Funciona em Windows, Mac com chip Apple e Linux. Português está na lista de idiomas. O texto pode ser salvo em TXT, ou em SRT e VTT, que servem de legenda.</p><p>O programa também tem uma opção de usar a API da OpenAI, que manda o áudio para fora. Ela só funciona se você colocar uma chave. Para ficar tudo no computador, escolha um modelo local.</p></div>
+<h2>Passo a passo</h2><ol><li><h3>1. 1. Combine antes de gravar</h3><p>Se for reunião, aula ou conversa, avise e peça permissão a todos. Gravar escondido pode dar problema legal e quebra a confiança.</p></li><li><h3>2. 2. Instale pelo caminho oficial</h3><p>Abra a página de instalação do Buzz, no link abaixo. No Windows e no Mac, ela leva ao SourceForge. O Windows mostra um aviso, porque o programa não é assinado: a documentação explica como continuar. Se isso não te deixa à vontade, não instale.</p></li><li><h3>3. 3. Abra o arquivo</h3><p>Use Import Media File no menu File, ou o botão de +. Escolha o áudio ou o vídeo.</p></li><li><h3>4. 4. Escolha idioma e modelo</h3><p>Marque Portuguese na mão: a documentação recomenda não deixar no automático. Escolha um modelo Whisper local. Os maiores costumam acertar mais, mas pedem mais do computador.</p></li><li><h3>5. 5. Ajude com os nomes</h3><p>Em Advanced existe o campo Initial prompt. Escreva ali nomes e termos que costumam sair errados.</p><div class="cmd"><code>Reunião com Ana, Beto e Bia sobre o contrato e a entrega.</code><button type="button">Copiar</button></div></li><li><h3>6. 6. Clique em Run e revise</h3><p>Quando aparecer Completed, abra a transcrição e confira nomes, números e datas ouvindo o áudio.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/chidiwilliams/buzz">Buzz no GitHub (código e licença)</a><a href="https://chidiwilliams.github.io/buzz/docs/installation">Instalação oficial (em inglês)</a><a href="https://chidiwilliams.github.io/buzz/docs/usage/file_import">Como importar um arquivo (em inglês)</a><a href="https://chidiwilliams.github.io/buzz/docs/faq">Perguntas frequentes, com o uso sem internet (em inglês)</a><a href="https://github.com/chidiwilliams/buzz/blob/main/LICENSE">Licença MIT do Buzz</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não instalamos nem testamos o Buzz para fazer esta página. As informações vêm da documentação oficial, lida em 27/12/2026.</li><li>A transcrição erra palavras, nomes e números. Revise antes de usar em ata, contrato ou trabalho.</li><li>O tempo depende do seu computador e do modelo escolhido. Não prometemos velocidade.</li><li>A primeira vez precisa de internet, para baixar o programa e o modelo.</li><li>Links do YouTube e a opção com chave da OpenAI usam a internet. O modo local é para arquivos que já estão no computador.</li><li>A página do SourceForge bloqueou o nosso teste automático, por isso indicamos a página oficial de instalação.</li><li>Não temos ligação com o projeto Buzz. As orelhas, as falas e as telas do vídeo são ilustração nossa.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
