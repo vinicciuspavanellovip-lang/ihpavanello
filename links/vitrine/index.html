@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine: a IA indica a sua loja ou a do vizinho? · @ihpavanello</title><meta name="description" content="Uma pergunta pronta para descobrir quem a IA indica no seu bairro, e o que conferir no seu site quando o seu nome não aparece. Ninguém garante que você vai aparecer.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Vitrine: a IA indica a sua loja ou a do vizinho?</h1>
+<p class="meta">IA · 27/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/DheLdPGOyMf/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>Quando alguém pergunta &quot;qual é a melhor loja do bairro?&quot;, a IA pode responder com nomes. O seu pode não estar lá, e você só descobre perguntando.</p><p>Um dos motivos possíveis está no seu próprio site: o arquivo robots.txt. É um texto que diz aos robôs quais páginas eles podem visitar.</p><p>A OpenAI diz que sites que bloqueiam o robô OAI-SearchBot não aparecem nas respostas de busca do ChatGPT (podem aparecer só como link de navegação). A Anthropic diz que bloquear o Claude-SearchBot pode reduzir a visibilidade do site nas buscas dos usuários do Claude.</p><p>Abrir a porta não garante nada. O Google, por exemplo, escreve na documentação que indexar e exibir uma página não é garantido.</p></div>
+<h2>O teste, passo a passo</h2><ol><li><h3>1. 1. Faça a pergunta</h3><p>Abra uma conversa nova, com a busca na web ligada, e troque o que está entre colchetes. Repita no ChatGPT, no Claude e no Google.</p><div class="cmd"><code>Estou em [bairro], [cidade]. Quais são as 3 melhores opções de [o que você vende] por aqui? Pesquise na web, diga o nome de cada uma, por que indicou e o link de onde tirou a informação. Se não tiver certeza, diga.</code><button type="button">Copiar</button></div></li><li><h3>2. 2. Anote quem apareceu</h3><p>Faça em dias diferentes, porque a resposta pode mudar. Veja de onde saiu a informação: site, mapa, lista ou notícia.</p></li><li><h3>3. 3. Olhe a porta do seu site</h3><p>No navegador, digite o endereço do seu site seguido de /robots.txt. Procure os nomes OAI-SearchBot e Claude-SearchBot, e também &quot;User-agent: *&quot;. &quot;Disallow: /&quot; embaixo do nome quer dizer porta fechada.</p></li><li><h3>4. 4. Se quiser abrir</h3><p>Peça a quem cuida do site para liberar os robôs de busca. O exemplo abaixo libera só a busca. Não troque o arquivo inteiro por ele: some ao que já existe.</p><div class="cmd"><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /</code><button type="button">Copiar</button></div></li><li><h3>5. 5. Espere e pergunte de novo</h3><p>A OpenAI fala em cerca de 24 horas para o sistema dela perceber a mudança no robots.txt. Aparecer depois disso não é garantido.</p></li><li><h3>6. Não tem site?</h3><p>Então este arquivo não é o seu caso. Faça o passo 1 mesmo assim e veja de quais páginas a IA tirou os nomes.</p></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://developers.openai.com/api/docs/bots">OpenAI: os robôs e o robots.txt (oficial, em inglês)</a><a href="https://support.claude.com/en/articles/8896518-robots-txt-controls">Anthropic: os robôs do Claude e como bloquear ou liberar (oficial, em inglês)</a><a href="https://developers.google.com/search/docs/appearance/ai-features">Google: recursos de IA e o seu site (oficial, em inglês)</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Ninguém garante que a sua loja vai aparecer, nem nós, nem as empresas de IA.</li><li>Não medimos quantas lojas aparecem ou deixam de aparecer. O teste é seu, com o seu bairro.</li><li>O robots.txt é só um dos motivos possíveis. Site bloqueado por firewall, página sem texto ou pouca informação na web também podem pesar.</li><li>OAI-SearchBot e Claude-SearchBot são os robôs de busca. GPTBot e ClaudeBot são outros, ligados a treino de modelos: dá para liberar a busca e bloquear o treino.</li><li>Mexer errado no robots.txt pode atrapalhar o site no Google. Se não tem prática, peça ajuda e guarde uma cópia antes.</li><li>As lojas, o cacto e os robôs do vídeo são ilustração nossa. Não temos vínculo com OpenAI, Anthropic ou Google.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
