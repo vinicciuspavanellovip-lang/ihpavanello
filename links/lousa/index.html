@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lousa: faça animação de matemática escrevendo código · @ihpavanello</title><meta name="description" content="Passo a passo do Manim, o programa de código aberto que transforma código em vídeo de matemática.">
+<style>:root{color-scheme:dark;--f:#0b0b0c;--c:#151619;--l:#2a2c31;--t:#f4f4f0;--s:#b9bbb4;--v:#d7ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--f);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:660px;margin:0 auto;padding:44px 20px 72px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.topo{display:inline-block;color:var(--s);font-size:15px;text-decoration:none;padding:8px 0}
+h1{font-size:clamp(32px,8.6vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:850;margin:14px 0 14px;text-wrap:balance}
+.sub{color:var(--s);max-width:56ch}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+input{width:100%;margin-top:26px;background:var(--c);border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;padding:14px 16px}
+.item{display:block;text-decoration:none;border-top:1px solid var(--l);padding:20px 0}
+.item:last-child{border-bottom:1px solid var(--l)}
+.item strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.item:hover strong{color:var(--v)}
+.item p{color:var(--s);font-size:16px;margin-top:6px}
+.item small,.meta{color:var(--s);font-size:14px}
+.video{display:block;margin-top:26px;background:var(--v);color:#0b0b0c;font-weight:750;text-align:center;text-decoration:none;border-radius:16px;padding:16px}
+.exp p{margin-top:14px}
+ol{list-style:none}
+ol li{border-top:1px solid var(--l);padding:18px 0}
+ol h3{font-size:18px;line-height:1.3}ol p{color:var(--s);font-size:16px;margin-top:4px}
+.cmd{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px 8px 8px 16px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--v)}
+.cmd button{flex:none;min-height:44px;background:var(--l);color:var(--t);border:0;border-radius:10px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.links a{display:block;border-top:1px solid var(--l);padding:16px 0;text-underline-offset:4px}
+.av{margin-top:44px;color:var(--s);font-size:15px}.av h2{font-size:16px;margin:0 0 6px}.av li{margin:6px 0 0 18px}
+footer{margin-top:44px;color:var(--s);font-size:14px}</style></head><body><main>
+<a class="topo" href="../">← Todos os vídeos</a>
+<h1>Lousa: faça animação de matemática escrevendo código</h1>
+<p class="meta">Ferramentas · 28/12/2026</p>
+<a class="video" href="https://www.instagram.com/reel/Dhg-p5TS2Hz/">Ver o vídeo no Instagram</a>
+<div class="exp"><p>O Manim é um programa gratuito e de código aberto, com licença MIT. Você escreve uma cena em Python e ele gera um vídeo em MP4.</p><p>Ele nasceu como projeto pessoal de Grant Sanderson, do canal 3Blue1Brown, para animar os próprios vídeos.</p><p>Hoje existem duas versões principais: a do criador e a da comunidade. A documentação recomenda a da comunidade para quem está começando, e é ela que está neste passo a passo.</p><p>Serve para aula, gráfico, geometria e demonstração de fórmula. Não é um programa de arrastar e clicar.</p></div>
+<h2>Passo a passo</h2><ol><li><h3>1. 1. Teste no navegador</h3><p>Antes de instalar, abra o tutorial interativo oficial, no link abaixo. Ele roda exemplos em um caderno online e pode demorar para abrir.</p></li><li><h3>2. 2. Instale o uv</h3><p>É o gerenciador de Python indicado na documentação do Manim. Siga a página oficial de instalação para o seu sistema.</p></li><li><h3>3. 3. Crie o projeto</h3><p>No terminal, um comando por vez. No Mac e no Linux pode ser preciso instalar outras dependências antes: a página oficial mostra quais.</p><div class="cmd"><code>uv init manimations
+cd manimations
+uv add manim</code><button type="button">Copiar</button></div></li><li><h3>4. 4. Escreva a primeira cena</h3><p>Apague o que estiver no arquivo main.py e cole este código. Ele desenha um círculo e depois transforma em quadrado.</p><div class="cmd"><code>from manim import *
+
+class Lousa(Scene):
+    def construct(self):
+        circle = Circle()
+        square = Square()
+        self.play(Create(circle))
+        self.play(Transform(circle, square))
+        self.wait()</code><button type="button">Copiar</button></div></li><li><h3>5. 5. Gere o vídeo</h3><p>O comando cria um MP4 em qualidade baixa, mais rápido, e abre no seu tocador.</p><div class="cmd"><code>uv run manim -pql main.py Lousa</code><button type="button">Copiar</button></div></li><li><h3>6. 6. Peça ajuda para uma IA</h3><p>Se não souber Python, descreva a animação e cole o erro quando aparecer. Leia o código antes de rodar.</p><div class="cmd"><code>Escreva uma cena para o Manim Community que mostre por que 3² + 4² = 5², com quadradinhos dos dois quadrados menores indo para o maior. Use só recursos da documentação oficial e não use LaTeX. Explique cada linha em português.</code><button type="button">Copiar</button></div></li></ol>
+<h2>Links oficiais</h2><div class="links"><a href="https://github.com/ManimCommunity/manim">Manim da comunidade no GitHub (código e licença)</a><a href="https://docs.manim.community/en/stable/installation/uv.html">Instalação oficial (em inglês)</a><a href="https://docs.manim.community/en/stable/tutorials/quickstart.html">Primeiros passos (em inglês)</a><a href="https://docs.manim.community/en/stable/examples.html">Galeria de exemplos com código</a><a href="https://try.manim.community/">Testar no navegador</a><a href="https://github.com/3b1b/manim">Versão original, do criador do 3Blue1Brown</a></div>
+<div class="av"><h2>Avisos importantes</h2><ul><li>Não instalamos nem testamos o Manim para fazer esta página. As informações vêm da documentação oficial, lida em 28/12/2026. O código do passo 4 segue os exemplos dela, mas não foi executado por nós.</li><li>O vídeo do Reel foi feito com código nosso, não com o Manim. A lousa, o giz e os desenhos são ilustração.</li><li>Precisa de um pouco de Python e de terminal. A instalação pode dar erro, dependendo do computador.</li><li>Fórmulas em LaTeX pedem uma instalação à parte, que ocupa bastante espaço. Dá para começar sem ela.</li><li>Código escrito por IA pode usar comando que não existe. Confira na documentação.</li><li>Não temos ligação com o projeto Manim nem com o canal 3Blue1Brown.</li></ul></div>
+<script>
+document.querySelectorAll(".cmd button").forEach(b=>b.addEventListener("click",async()=>{const c=b.previousElementSibling;
+try{await navigator.clipboard.writeText(c.textContent);b.textContent="Copiado"}catch{getSelection().selectAllChildren(c);b.textContent="Selecionado"}
+setTimeout(()=>b.textContent="Copiar",1800)}));
+</script>
+<footer><a href="https://www.instagram.com/ihpavanello/">@ihpavanello</a></footer>
+</main></body></html>
